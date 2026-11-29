@@ -1,861 +1,656 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="cabernet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julia Ziemba | QA Automation Engineer / SDET</title>
-<meta name="description" content="Julia Ziemba: engineer, SDET and AI-automation builder. 4+ years in tech across web maintenance, QA and automation. Python, Playwright, Claude/MCP, and design.">
+<title>Julia Ziemba | Engineer, Automation &amp; Art</title>
+<meta name="description" content="Julia Ziemba: frontend, QA and automation engineer (JS/TS, Python, Playwright, Claude/MCP), artist on the side. Open to roles and private commissions.">
 <meta name="author" content="Julia Ziemba">
-<meta property="og:title" content="Julia Ziemba | QA Automation Engineer / SDET">
-<meta property="og:description" content="I build the tools, then I make sure they hold up.">
+<meta property="og:title" content="Julia Ziemba | Engineer, Automation & Art">
+<meta property="og:description" content="I build tools, test them until unbreakable, and draw in between.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#170b0e">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/splash-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1128c">
+<script>(function(){var t;try{t=localStorage.getItem('jz-theme')}catch(e){}if(t!=='cabernet'&&t!=='lagoon')t=matchMedia('(prefers-color-scheme: light)').matches?'lagoon':'cabernet';document.documentElement.dataset.theme=t})()</script>
 </head>
-<body>
+<body class="is-loading">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#about">Skip to content</a>
 
-<!-- ambient background layers -->
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-orb bg-orb--1" aria-hidden="true"></div>
-<div class="bg-orb bg-orb--2" aria-hidden="true"></div>
-<div class="bg-orb bg-orb--3" aria-hidden="true"></div>
-<canvas class="bg-sparks" id="sparks" aria-hidden="true"></canvas>
+<!-- ink filters for the bleeding title -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="bleed" x="-15%" y="-40%" width="130%" height="180%">
+    <feTurbulence id="bleedNoise" type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap id="bleedMap" in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+    <feGaussianBlur in="warp" stdDeviation="2.2" result="soft"/>
+    <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.6 -0.15" result="halo"/>
+    <feMerge><feMergeNode in="halo"/><feMergeNode in="warp"/></feMerge>
+  </filter>
+  <filter id="bleedSoft" x="-5%" y="-30%" width="110%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+  </filter>
+  <!-- liquid melt: a noise mask eats the picture in blobs while displacement smears what's left (driven by JS) -->
+  <!-- liquid melt, one noise for both jobs: R/G smear the picture, B decides where it's eaten away (cheaper than two) -->
+  <filter id="meltImg" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values=".65 0 0 0 0  0 .65 0 0 0  0 0 .65 0 0  0 0 0 1 0" result="dim"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.016" numOctaves="2" seed="5" result="flow"/>
+    <feDisplacementMap in="dim" in2="flow" scale="0" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+    <feColorMatrix in="flow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 8 0 1" result="mask"/>
+    <feComposite in="warp" in2="mask" operator="in" result="cut"/>
+    <feGaussianBlur in="cut" stdDeviation="0"/>
+  </filter>
+  <filter id="meltText" x="-8%" y="-45%" width="116%" height="190%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.016" numOctaves="2" seed="2" result="flow"/>
+    <feDisplacementMap in="SourceGraphic" in2="flow" scale="0" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+    <feColorMatrix in="flow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 8 0 1" result="mask"/>
+    <feComposite in="warp" in2="mask" operator="in" result="cut"/>
+    <feGaussianBlur in="cut" stdDeviation="0"/>
+  </filter>
+  <!-- business-card ripple: a water wobble that settles to nothing (played from JS, only on the small card face) -->
+  <filter id="rippleFx" x="-10%" y="-30%" width="120%" height="160%">
+    <feTurbulence type="turbulence" baseFrequency="0.012 0.05" numOctaves="1" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="0" xChannelSelector="R" yChannelSelector="G">
+      <animate id="rippleAnim" attributeName="scale" values="26;10;3;0" keyTimes="0;.35;.7;1" dur="1.1s" begin="indefinite" fill="freeze"/>
+    </feDisplacementMap>
+  </filter>
+</svg>
 
-<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+<!-- living background: liquid marble (WebGL) + readability veil -->
+<canvas id="liquid" class="liquid" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
 
-<!-- ══════════ HEADER ══════════ -->
-<header class="site-header" id="siteHeader">
-  <a class="brand" href="#home">
-    <span class="brand__mark" aria-hidden="true">JZ</span>
-    <span class="brand__text">
-      <b>Julia Ziemba</b>
-      <small>QA Automation / SDET</small>
-    </span>
+<!-- ══════════ NAV (appears after the landing) ══════════ -->
+<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+  <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="px">MENU</span>
+</button>
+<nav class="branched" id="nav" aria-label="Main">
+  <a class="branched__brand" href="#home" aria-label="Back to start">
+    <span class="branched__mono">JZ</span>
+    <span class="px">SAVE&nbsp;01</span>
   </a>
-
-  <nav class="nav" id="nav" aria-label="Main">
-    <a href="#home" class="nav__link">Home</a>
-    <a href="#about" class="nav__link">About</a>
-    <a href="#skills" class="nav__link">Skills</a>
-    <a href="#experience" class="nav__link">Experience</a>
-    <a href="#projects" class="nav__link">Projects</a>
-    <a href="#offclock" class="nav__link">Off&nbsp;the&nbsp;clock</a>
-    <a href="#contact" class="nav__link">Contact</a>
-  </nav>
-
-  <div class="header-actions">
-    <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch theme">
-      <svg viewBox="0 0 24 24" class="icon-moon" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
-      <svg viewBox="0 0 24 24" class="icon-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
-    </button>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
-    </button>
+  <div class="branched__group" data-group="me">
+    <span class="branched__marker" aria-hidden="true"></span>
+    <span class="branched__head">Who</span>
+    <div class="branched__tree">
+      <svg class="branched__lines" aria-hidden="true"></svg>
+      <a class="branched__item" href="#about"><span class="px">01</span>About</a>
+      <a class="branched__item" href="#skills"><span class="px">02</span>Skills</a>
+      <a class="branched__item" href="#journey"><span class="px">03</span>Journey</a>
+    </div>
   </div>
-</header>
-
-<!-- side rail -->
-<nav class="rail" aria-label="Section shortcuts">
-  <a href="#home" data-rail="home"><i></i><em>Home</em></a>
-  <a href="#about" data-rail="about"><i></i><em>About</em></a>
-  <a href="#skills" data-rail="skills"><i></i><em>Skills</em></a>
-  <a href="#experience" data-rail="experience"><i></i><em>Experience</em></a>
-  <a href="#projects" data-rail="projects"><i></i><em>Projects</em></a>
-  <a href="#offclock" data-rail="offclock"><i></i><em>Off the clock</em></a>
-  <a href="#contact" data-rail="contact"><i></i><em>Contact</em></a>
+  <div class="branched__group" data-group="work">
+    <span class="branched__marker" aria-hidden="true"></span>
+    <span class="branched__head">Work</span>
+    <div class="branched__tree">
+      <svg class="branched__lines" aria-hidden="true"></svg>
+      <a class="branched__item" href="#projects"><span class="px">04</span>Projects</a>
+    </div>
+  </div>
+  <div class="branched__group" data-group="hi">
+    <span class="branched__marker" aria-hidden="true"></span>
+    <span class="branched__head">Say hi</span>
+    <div class="branched__tree">
+      <svg class="branched__lines" aria-hidden="true"></svg>
+      <a class="branched__item" href="#contact"><span class="px">05</span>Contact</a>
+      <a class="branched__item" href="#studio"><span class="px">06</span>Commissions</a>
+    </div>
+  </div>
+  <button class="palette-switch" data-theme-toggle type="button" aria-label="Switch colour palette">
+    <span class="palette-switch__dot" aria-hidden="true"></span><span class="px" data-theme-label>CABERNET</span>
+  </button>
 </nav>
 
 <main id="main">
 
-<!-- ══════════ HERO ══════════ -->
-<section class="hero section" id="home">
-  <div class="hero__inner">
+<!-- ══════════ LANDING ══════════ -->
+<section class="landing" id="home" aria-label="Introduction">
+  <div class="hud hud--tl px"><span class="blink">◆</span> PORTFOLIO · 2026</div>
+  <div class="hud hud--tr">
+    <button class="palette-switch palette-switch--bare" data-theme-toggle type="button" aria-label="Switch colour palette">
+      <span class="palette-switch__dot" aria-hidden="true"></span><span class="px" data-theme-label>CABERNET</span>
+    </button>
+  </div>
+  <div class="hud hud--bl px">BIELSKO-BIAŁA · PL / REMOTE</div>
+  <div class="hud hud--br px"><span class="live-dot" aria-hidden="true"></span> OPEN TO WORK &amp; COMMISSIONS</div>
 
-    <div class="hero__copy">
-      <p class="eyebrow reveal"><span class="dot-live"></span> Available now, open to offers · Remote / woj.Śląskie</p>
-
-      <h1 class="hero__title reveal">
-        <span class="line">Julia</span>
-        <span class="line line--outline">Ziemba</span>
-      </h1>
-
-      <p class="hero__role reveal">
-        <span class="tick">QA Automation Engineer</span>
-        <span class="sep">/</span>
-        <span class="tick">SDET</span>
-        <span class="sep">/</span>
-        <span class="tick">AI&nbsp;Automation</span>
-      </p>
-
-      <p class="hero__lede reveal">
-        I build the tools, then I make sure they keep up. 4+ years in tech across
-        web maintenance, QA engineering and automation, mostly
-        <em>writing Python and designing interfaces</em>, with testing as the discipline
-        that keeps the rest intact.
-      </p>
-
-      <div class="hero__cta reveal">
-        <a class="btn btn--primary" href="#projects">
-          See what I've built
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="https://www.linkedin.com/in/xrvth" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" class="btn__brand" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.65h.05A4.16 4.16 0 0 1 16.6 8.7c4 0 4.4 2.5 4.4 5.8V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9Z"/></svg>
-          LinkedIn
-        </a>
-      </div>
-
-      <dl class="hero__stats reveal">
-        <div><dt>Years in Tech</dt><dd data-count="4" data-suffix="+">4+</dd></div>
-        <div><dt>Runtime cut on my agent</dt><dd data-count="94" data-suffix="%">94%</dd></div>
-        <div><dt>Years fixing live apps</dt><dd data-count="2" data-suffix="">2</dd></div>
-      </dl>
-    </div>
-
-    <!-- character card -->
-    <aside class="charcard reveal" id="charcard">
-      <div class="charcard__frame" data-tilt>
-        <div class="charcard__glow" aria-hidden="true"></div>
-        <div class="charcard__rarity" aria-hidden="true">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-
-        <img class="charcard__art" src="assets/img/431.png"
-             alt="Chibi"
-             width="566" height="1244" loading="eager">
-
-        <div class="charcard__plate">
-          <p class="charcard__name">JULIA<span>ZIEMBA</span></p>
-          <p class="charcard__class">
-            <span class="badge badge--cyan">Combat Type · Technomancy</span>
-            <span class="badge badge--violet">Path · Automation</span>
-          </p>
-          <ul class="charcard__stats">
-            <li><span>Python</span><i style="--v:92%"></i></li>
-            <li><span>Test&nbsp;Automation</span><i style="--v:90%"></i></li>
-            <li><span>Design</span><i style="--v:88%"></i></li>
-            <li><span>AI&nbsp;Agents&nbsp;/&nbsp;MCP</span><i style="--v:84%"></i></li>
-            <li><span>SQL&nbsp;/&nbsp;Data</span><i style="--v:82%"></i></li>
-          </ul>
-        </div>
-
-        <p class="charcard__flavour">“Nothing's impossible when I get serious!”</p>
-      </div>
-    </aside>
-
+  <div class="landing__center">
+    <p class="landing__eyebrow px" data-intro="1">ENGINEER <i>✦</i> AUTOMATION <i>✦</i> ART</p>
+    <h1 class="title" data-intro="0">
+      <span class="title__ink" data-text="Julia Ziemba">Julia Ziemba</span>
+    </h1>
+    <p class="landing__sub" data-intro="2">I build tools, test them until unbreakable, and draw in between.</p>
   </div>
 
-  <a class="scroll-hint" href="#about" aria-label="Scroll to about">
-    <span></span>
+  <a class="scroll-cue" href="#reel" data-intro="3" aria-label="Scroll down to reveal more">
+    <span class="scroll-cue__line" aria-hidden="true"><i></i></span>
+    <span class="px scroll-cue__label">PRESS <b>↓</b> TO START</span>
   </a>
 </section>
 
+<!-- ══════════ REEL (scroll-driven gallery) ══════════ -->
+<section class="reel" id="reel" aria-label="A reel of things I've made">
+  <div class="reel__stage">
+    <div class="reel__plane" id="reelPlane"></div>
+    <div class="reel__kinetic" aria-hidden="true">
+      <div class="reel__band reel__band--a"><span>BUILD ✦ TEST ✦ DRAW ✦ REPEAT ✦ BUILD ✦ TEST ✦ DRAW ✦ REPEAT ✦</span></div>
+      <div class="reel__band reel__band--b"><span>PYTHON ✦ PYTEST ✦ CLAUDE ✦ MCP ✦ SVG ✦ PYTHON ✦ PYTEST ✦ CLAUDE ✦ MCP ✦ SVG ✦</span></div>
+    </div>
+    <p class="reel__caption px" id="reelCaption">LOADING SAVED WORK…</p>
+    <div class="reel__hello" id="reelHello" aria-hidden="true">
+      <span>Hello,</span><span>I'm</span><span class="script">Julia.</span>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ ABOUT ══════════ -->
-<section class="section" id="about">
-  <header class="sec-head reveal">
-    <p class="sec-kicker">01 / Profile</p>
-    <h2 class="sec-title">Nice to meet you</h2>
+<section class="section about" id="about" aria-labelledby="about-title">
+  <header class="section__head">
+    <p class="section__lv px">LV.01 / PROFILE</p>
+    <h2 id="about-title" class="section__title">Nice to <em>meet you</em></h2>
   </header>
 
-  <div class="about">
-    <div class="about__main reveal">
-      <p class="lead">
-        Computer science engineering graduate, 4+ years in tech across web maintenance,
-        QA engineering and automation. Until recently on Comscore's AI enabling team.
-      </p>
-      <p>
-        I've been around computers since I was 3, starting on Kubuntu, because that's what was in the
-        house. At 8 I started opening game files to see what was inside and ended up making
-        small mods for The Sims 2 and 3. By ten I was building websites and blogs, and I learned
-        most of my HTML and CSS the way a lot of people my age did - which is to say by breaking
-        Tumblr themes until they worked for me. The plan, obviously, was to build Baymax. I did not build
-        Baymax, on account of being genuinely terrible at physics. I did eventually start building a
-        wellbeing companion that reads how you write, which is a way to go for me.
-      </p>
-      <p>
-        I came to testing from programming and design rather than the other way round, and the two
-        turned out to feed each other. QA is where I learned to troubleshoot properly: I find my own
-        bugs before I call something finished, I think about the edge cases while I'm still designing,
-        and I write more precisely than I did when I only shipped and patched features.
-        Learning to break things carefully made me better at building them.
-      </p>
-      <p>
-        So my day-to-day is Python, shell and JavaScript, internal tools built from scratch and
-        interfaces designed with UX in mind, with a tester's habits underneath all of it.
-      </p>
-      <p>
-        Lately I have been mostly building AI agents. A Claude-based QA assistant that reads Jira tickets and
-        writes structured QA reviews and Zephyr test cases, and a Claude&nbsp;+&nbsp;MCP&nbsp;+&nbsp;Playwright
-        system that turns a bug ticket into a reproducible browser test on its own. I care about what
-        those cost to run and their performanceas much as what they produce: teaching the Playwright one to persist its
-        generated code instead of re-prompting for every rerun took repeat runs from about 700k tokens
-        to zero. Cheaper, faster, and a lot less water burned for the same answer.
-      </p>
+  <div class="about__grid">
+    <div class="about__copy prose">
+      <p class="lead">I'm a computer science engineer with almost 5 years in tech across web maintenance,
+      QA engineering as well as automation. Most recently I've been on Comscore's AI enabling team, building agents
+      that could take the tedious work off people's desks.</p>
+      <p>I've been around computers since I was three - already on Kubuntu because that's what was in the house.
+      At eight I was opening game files out of curiosity to see what was inside and making small mods for The Sims 2;
+      by ten I was breaking Tumblr themes until they fit my liking. Then the plan was to build Baymax, but I'm still working on it.</p>
+      <p>I came to testing from programming and design . QA taught me to
+      find my own bugs before claiming something as finished and to think about edge cases while I'm still
+      designing. I believe <strong>learning to break things made me better at building them.</strong></p>
+      <p>Frontend on the other way was where I always kept ending up. At university I was the one building the interface on
+      almost every team project, and in product support most of my fixes were frontend clean-up in Django and
+      TypeScript.
+      <strong>I'd love to do it full time.</strong> But I'm also open for commissions.</p>
+      <p>And, additionally, I draw: character work, vectors, the hand-made SVG behind most of my projects. Despite working with it, I don't use
+      generative AI for art. That part stays human.</p>
 
-      <ul class="about__facts">
-        <li><span>Based in</span><b>Bielsko-Biała, PL</b></li>
-        <li><span>Currently</span><b>Available for hiring</b></li>
-        <li><span>Degree</span><b>CS, Eng. (UAM Poznań)</b></li>
-        <li><span>Languages</span><b>Polish (native) · English (CAE, 194) · Spanish</b></li>
-      </ul>
-
-      <div class="roles">
-        <p class="roles__title">Roles I'm a fit for</p>
-        <div class="chips chips--role">
-          <span>QA Automation Engineer</span><span>SDET</span><span>Automation Engineer</span>
-          <span>Software Engineer (Python)</span><span>AI / Agent Engineer</span>
-          <span>Internal Tools Engineer</span><span>Developer Experience</span>
-          <span>Frontend (HTML/CSS/JS)</span>
-        </div>
-        <p class="roles__note">
-          The job titles says QA, as it's the title I've held for a long time until recently. 
-          The work has been broader than that, but the QA part is
-          a large chunk of why the rest of it holds up.
-        </p>
+      <div class="about__cta">
+        <a class="btn-glint" href="#projects"><span class="btn-glint__t" data-letters>See my work</span></a>
+        <a class="btn-glint btn-glint--alt" href="#contact"><span class="btn-glint__t" data-letters>Contact me</span></a>
       </div>
     </div>
 
-    <aside class="about__side reveal">
-      <div class="panel panel--tape">
-        <h3 class="panel__title">Things I care about</h3>
-        <ul class="ticklist">
-          <li>Tools people want to open, not ones they're made to</li>
-          <li>Automating anything I've now done twice</li>
-          <li>The fewest tokens that still does the job</li>
-          <li>Making the technical thing legible to everyone else</li>
-        </ul>
+    <aside class="about__side">
+      <!-- signature card (expands on hover / focus) -->
+      <!-- business card: J Z monogram; hover, focus or tap sends a ripple across it and the card face surfaces -->
+      <div class="sig-card" tabindex="0" aria-label="Julia Ziemba, frontend, QA and AI automation engineer, and artist">
+        <span class="sig-card__ripple" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sig-card__border" aria-hidden="true"></span>
+        <div class="sig-card__mono" aria-hidden="true"><span class="sig-card__j">J</span><span class="sig-card__z">Z</span></div>
+        <div class="sig-card__face" aria-hidden="true">
+          <p class="sig-card__name">Julia Ziemba</p>
+          <p class="sig-card__sub px">frontend · qa · ai automation</p>
+          <p class="sig-card__note">engineer &amp; artist <span>✦</span> Bielsko-Biała · remote</p>
+        </div>
+        <span class="sig-card__bottom px">PLAYER 1</span>
+        <!-- optional self-portrait: delete this <img> to remove it -->
+        <img class="sig-card__chibi" src="assets/img/431.png" alt="" width="566" height="1244" loading="lazy">
       </div>
-      <div class="panel panel--code">
-        <div class="panel__bar" aria-hidden="true"><i></i><i></i><i></i><span>julia.py</span></div>
-<pre><code><span class="c-key">class</span> <span class="c-cls">Julia</span>(<span class="c-cls">Engineer</span>):
-    stack  = [<span class="c-str">"python"</span>, <span class="c-str">"pytest"</span>, <span class="c-str">"mcp"</span>]
-    colour = <span class="c-str">"#4FE3FF"</span>
 
-    <span class="c-key">def</span> <span class="c-fn">solve</span>(self, task):
-        <span class="c-key">if</span> plan := self.<span class="c-fn">deterministic</span>(task):
-            <span class="c-key">return</span> plan  <span class="c-com"># cheaper, repeatable</span>
-        <span class="c-key">return</span> self.<span class="c-fn">ask_model</span>(task)</code></pre>
+      <ul class="stats" aria-label="Quick facts">
+        <li><b>4+</b><span>years in tech</span></li>
+        <li><b>94%</b><span>runtime cut on my agent</span></li>
+        <li><b>0</b><span>tokens on reruns</span></li>
+      </ul>
+
+      <!-- terminal with typing -->
+      <div class="term" aria-label="Terminal">
+        <div class="term__head">
+          <p class="term__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>julia@studio: ~</p>
+          <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <pre class="term__body" id="term" aria-live="off"><code>$ whoami</code></pre>
       </div>
     </aside>
   </div>
+
+  <dl class="facts">
+    <div><dt class="px">BASED IN</dt><dd>woj.śląskie, Poland · remote-friendly</dd></div>
+    <div><dt class="px">DEGREE</dt><dd>Computer Science, Eng. · UAM Poznań</dd></div>
+    <div><dt class="px">LANGUAGES</dt><dd>Polish (native) · English (CAE 194) · Spanish · learning Korean &amp; Japanese</dd></div>
+    <div><dt class="px">OPEN FOR ROLES</dt><dd>Frontend Developer · QA Automation · SDET · Python / Automation Engineer · AI Agent Engineer · Internal Tools</dd></div>
+  </dl>
 </section>
 
 <!-- ══════════ SKILLS ══════════ -->
-<section class="section" id="skills">
-  <header class="sec-head reveal">
-    <p class="sec-kicker">02 / Loadout</p>
-    <h2 class="sec-title">Technical skills</h2>
-    <p class="sec-sub">Grouped the way I actually use them.</p>
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <header class="section__head">
+    <p class="section__lv px">LV.02 / LOADOUT</p>
+    <h2 id="skills-title" class="section__title">What I <em>work with</em></h2>
+    <p class="section__note">Pick a category to turn the cube.</p>
   </header>
 
-  <div class="skills">
-
-    <article class="skillcard skillcard--key reveal">
-      <h3><span class="skillcard__ico">&lt;/&gt;</span> Programming</h3>
-      <p class="skillcard__lead">I'm a strong believer in Data Structures and Algorithms. However, these are my picks.</p>
-      <ul class="meters">
-        <li data-v="92"><span>Python</span><i></i></li>
-        <li data-v="85"><span>Bash / zsh / shellscripting</span><i></i></li>
-        <li data-v="78"><span>C++</span><i></i></li>
-        <li data-v="72"><span>JavaScript / TypeScript</span><i></i></li>
-        <li data-v="70"><span>C</span><i></i></li>
-      </ul>
-      <div class="chips chips--sm">
-        <span>SQL</span><span>HTML</span><span>CSS</span><span>JSON</span><span>Django</span><span>Node.js</span><span>Next.js</span>
+  <div class="skills__grid">
+    <div class="cube-stage">
+      <div class="cube" id="cube" aria-hidden="true">
+        <div class="cube__face" data-face="0"><b>Python</b><span>pytest · Django · scripts</span></div>
+        <div class="cube__face" data-face="1"><b>Automation</b><span>Playwright · Postman · shell</span></div>
+        <div class="cube__face" data-face="2"><b>AI agents</b><span>Claude · MCP · used sparingly</span></div>
+        <div class="cube__face" data-face="3"><b>QA</b><span>API · regression · data</span></div>
+        <div class="cube__face" data-face="4"><b>Data</b><span>SQL · S3 · Airflow · Jupyter</span></div>
+        <div class="cube__face" data-face="5"><b>Design</b><span>UX · SVG · Figma · art</span></div>
       </div>
-    </article>
+      <div class="cube-shadow" aria-hidden="true"></div>
+    </div>
 
-    <article class="skillcard skillcard--key reveal">
-      <h3><span class="skillcard__ico">⚙</span> Automation</h3>
-      <p class="skillcard__lead">Some things are better done while you chill.</p>
-      <div class="chips">
-        <span>pytest</span><span>Playwright</span><span>Postman</span><span>Shell scripting</span>
-        <span>Allure</span><span>Jenkins</span><span>Power Automate</span>
-      </div>
-    </article>
-
-    <article class="skillcard skillcard--hi reveal">
-      <h3><span class="skillcard__ico">✧</span> AI</h3>
-      <p class="skillcard__lead">No tokens misuse or hallucinations allowed.</p>
-      <div class="chips chips--hi">
-        <span>Claude</span><span>AI Agents</span><span>MCP</span><span>Agentic AI development</span>
-        <span>Process Automation</span><span>Copilot</span>
-      </div>
-    </article>
-
-    <article class="skillcard skillcard--key reveal">
-      <h3><span class="skillcard__ico">◐</span> Design</h3>
-      <p class="skillcard__lead">I enjoy looking at neat things.</p>
-      <div class="chips">
-        <span>Web Design</span><span>Computer Graphics</span><span>UX Design</span>
-        <span>Design Thinking</span><span>Figma</span><span>Adobe XD</span><span>Digital Art</span>
-      </div>
-    </article>
-
-    <article class="skillcard skillcard--endorse reveal">
-      <h3><span class="skillcard__ico">★</span> Most endorsed</h3>
-      <p class="skillcard__lead">What my colleagues think I do well, on LinkedIn.</p>
-      <ul class="endorse">
-        <li><b>C++</b><i>13</i></li>
-        <li><b>Web Design</b><i>12</i></li>
-        <li><b>Computer Graphics</b><i>10</i></li>
-        <li><b>Computer Science</b><i>9</i></li>
-        <li><b>SQL · MySQL</b><i>8</i></li>
-        <li><b>CSS</b><i>6</i></li>
-      </ul>
-    </article>
-
-    <article class="skillcard reveal">
-      <h3><span class="skillcard__ico">✦</span> QA</h3>
-      <p class="skillcard__lead">2+ years of it, nosy and picky!</p>
-      <div class="chips">
-        <span>API Testing</span><span>Test Automation</span><span>Regression</span>
-        <span>Functional</span><span>Data Testing</span><span>Database Testing</span>
-        <span>Performance</span><span>Test Planning</span><span>Agile Testing</span>
-        <span>Game Testing</span>
-      </div>
-    </article>
-
-    <article class="skillcard reveal">
-      <h3><span class="skillcard__ico">▤</span> Data</h3>
-      <div class="chips">
-        <span>SQL</span><span>PostgreSQL</span><span>MySQL</span><span>Amazon S3</span>
-        <span>Hadoop</span><span>Airflow</span><span>Jupyter</span><span>Data analysis</span>
-      </div>
-    </article>
-
-    <article class="skillcard reveal">
-      <h3><span class="skillcard__ico">◈</span> Tools &amp; platforms</h3>
-      <div class="chips">
-        <span>Git</span><span>Linux</span><span>Visual Studio</span><span>PyCharm</span>
-        <span>Jira</span><span>Zephyr</span><span>Elasticsearch</span><span>Docker</span>
-        <span>Kubernetes</span><span>macOS</span>
-      </div>
-    </article>
-
-    <article class="skillcard skillcard--quiet reveal">
-      <h3><span class="skillcard__ico">◇</span> Product &amp; process</h3>
-      <div class="chips chips--dim">
-        <span>Technical Product Management</span><span>Product Strategy</span>
-        <span>Product Roadmapping</span><span>Scrum</span>
-      </div>
-    </article>
-
+    <div class="skills__list" role="list">
+      <button class="skill" role="listitem" data-face="0"><span class="px">01</span><b>Programming</b><span>Python, Bash/zsh, JavaScript/TypeScript, C++, C, SQL, HTML/CSS, Django, Node, Next.js</span></button>
+      <button class="skill" role="listitem" data-face="1"><span class="px">02</span><b>Automation</b><span>pytest, Playwright, Postman, Allure, Jenkins, shell scripting, Power Automate</span></button>
+      <button class="skill" role="listitem" data-face="2"><span class="px">03</span><b>AI</b><span>Claude, MCP servers, agentic tooling, process automation, and knowing when not to call a model</span></button>
+      <button class="skill" role="listitem" data-face="3"><span class="px">04</span><b>Quality</b><span>API, functional, regression, data and database testing, test planning, agile testing, game testing</span></button>
+      <button class="skill" role="listitem" data-face="4"><span class="px">05</span><b>Data &amp; tools</b><span>PostgreSQL, MySQL, Amazon S3, Hadoop, Airflow, Elasticsearch, Docker, Git, Jira, Zephyr, Linux</span></button>
+      <button class="skill" role="listitem" data-face="5"><span class="px">06</span><b>Design</b><span>Web and UX design, design thinking, Figma, Adobe XD, computer graphics, digital illustration</span></button>
+    </div>
   </div>
 
-  <aside class="stance reveal">
-    <p class="stance__label">Where I think AI belongs</p>
-    <div class="stance__body">
-      <p>
-        I have been building agents as my job and I'm particular about where they go. They earn their keep
-        on tedious, repetitive work: reading a hundred tickets, running the same check for the thousandth time. 
-        That's the job I want them doing, and they're genuinely good at it.
-      </p>
-      <p>
-        They don't belong in art. Illustration, design, music, writing that's meant to be someone's:
-        that's expression, and the entire point of expression is that a person did it. I don't
-        use generative AI for any of it, and it isn't a position I'm looking to be talked out of.
-      </p>
-      <p>
-        Even inside automation I'd rather use less of it than more. A lot of what gets called AI
-        automation is an made up deterministic script, and it usually ends up slower,
-        pricier and less predictable than the plain script would have been. The best decision I
-        made on my Playwright agent was working out which steps never needed a model and taking it
-        out of the loop: repeat runs went from about 700k tokens to zero, and got roughly ten times
-        faster. The automation should reach for a model when the task actually needs judgement.
-      </p>
+  <div class="skills__lower">
+    <div class="codecard">
+      <div class="codecard__head"><span class="r"></span><span class="y"></span><span class="g"></span><span class="codecard__file px">julia.py</span></div>
+      <p class="codecard__title">How I decide</p>
+      <p class="codecard__desc">The model is the last thing I reach for - no need for context reading in deterministic cases.</p>
+      <span class="codecard__tag px">PYTHON</span><span class="codecard__tag px">PHILOSOPHY</span>
+<pre class="codecard__code"><code><span class="k">class</span> <span class="f">Julia</span>(Engineer):
+    stack = [<span class="s">"python"</span>, <span class="s">"pytest"</span>, <span class="s">"mcp"</span>]
+
+    <span class="k">def</span> <span class="f">solve</span>(self, task):
+        <span class="k">if</span> plan := self.deterministic(task):
+            <span class="k">return</span> plan  <span class="c"># cheaper, repeatable</span>
+        <span class="k">return</span> self.ask_model(task)</code></pre>
     </div>
-  </aside>
+    <div class="belief prose">
+      <h3>Where I think AI belongs</h3>
+      <p>Agents earn their keep on tedious, repetitive work: reading a hundred tickets, understanding a case based on multiple wiki pages.
+      They don't belong in art - which is expression, and the point of expression is that
+      a human did it.</p>
+      <p>Even in automation I'd rather use less of it - not only is it better in terms of consistency, but also for the cost/tokens. The best call I made on my Playwright agent was finding the
+      steps that never needed a model and taking it out of the loop: reruns went from ~700k tokens to zero and got
+      about ten times faster. Deterministic work needs constancy.</p>
+    </div>
+  </div>
 </section>
 
-<!-- ══════════ EXPERIENCE ══════════ -->
-<section class="section" id="experience">
-  <header class="sec-head reveal">
-    <p class="sec-kicker">03 / Quest log</p>
-    <h2 class="sec-title">Work experience</h2>
+<!-- ══════════ JOURNEY ══════════ -->
+<section class="section journey" id="journey" aria-labelledby="journey-title">
+  <header class="section__head">
+    <p class="section__lv px">LV.03 / QUEST LOG</p>
+    <h2 id="journey-title" class="section__title">Where I've <em>been</em></h2>
+    <p class="section__note">Open a folder.</p>
   </header>
 
-  <ol class="timeline">
-    <li class="tl reveal">
-      <div class="tl__meta">
-        <span class="tl__year">2026</span>
-        <span class="tl__tag tl__tag--now">Most recent</span>
-      </div>
-      <div class="tl__body">
-        <h3>AI Automation / AI Enabling Team</h3>
-        <p class="tl__org">Comscore</p>
-        <ul>
-          <li>Developed AI-powered agents that automate repetitive tasks for internal teams.</li>
-          <li>Built an AI-powered QA assistant using <b>Anthropic Claude</b> that reads Jira tickets and
-            comments, searches Wiki docs, analyses requirements, generates structured QA Reviews,
-            identifies testing scenarios and creates Zephyr test cases with reproduction steps.</li>
-          <li>Co-developed an extended version with my manager on an <b>internal MCP</b>, adding source-code
-            analysis, richer documentation analysis, BDD scenario generation and expanded QA Review output.</li>
-          <li>Worked in an AI enabling team identifying repetitive workflows and automating them with agents.</li>
-          <li>Built workflow automation with Microsoft Copilot and Power Automate where team constraints required it.</li>
-        </ul>
-      </div>
-    </li>
+  <div class="folders" role="tablist" aria-label="Roles">
+    <button class="folder" role="tab" aria-selected="true" aria-controls="role-0" id="tab-0" data-role="0">
+      <span class="folder__shape" aria-hidden="true"><span class="folder__back"></span><span class="folder__papers"><span class="paper paper--1"></span><span class="paper paper--2"></span><span class="paper paper--3"></span></span><span class="folder__front"></span></span>
+      <span class="folder__title">AI Automation</span><span class="folder__count px">2026 · COMSCORE</span>
+    </button>
+    <button class="folder" role="tab" aria-selected="false" aria-controls="role-1" id="tab-1" data-role="1">
+      <span class="folder__shape" aria-hidden="true"><span class="folder__back"></span><span class="folder__papers"><span class="paper paper--1"></span><span class="paper paper--2"></span><span class="paper paper--3"></span></span><span class="folder__front"></span></span>
+      <span class="folder__title">Data QA</span><span class="folder__count px">2025–26 · COMSCORE</span>
+    </button>
+    <button class="folder" role="tab" aria-selected="false" aria-controls="role-2" id="tab-2" data-role="2">
+      <span class="folder__shape" aria-hidden="true"><span class="folder__back"></span><span class="folder__papers"><span class="paper paper--1"></span><span class="paper paper--2"></span><span class="paper paper--3"></span></span><span class="folder__front"></span></span>
+      <span class="folder__title">QA Engineer</span><span class="folder__count px">2024–25 · COMSCORE</span>
+    </button>
+    <button class="folder" role="tab" aria-selected="false" aria-controls="role-3" id="tab-3" data-role="3">
+      <span class="folder__shape" aria-hidden="true"><span class="folder__back"></span><span class="folder__papers"><span class="paper paper--1"></span><span class="paper paper--2"></span><span class="paper paper--3"></span></span><span class="folder__front"></span></span>
+      <span class="folder__title">Product Support</span><span class="folder__count px">2022–24 · SHAREABLEE</span>
+    </button>
+  </div>
 
-    <li class="tl reveal">
-      <div class="tl__meta"><span class="tl__year">2025–2026</span></div>
-      <div class="tl__body">
-        <h3>Data QA Engineer</h3>
-        <p class="tl__org">Comscore</p>
-        <ul>
-          <li>Performed data quality testing across different data pipelines and processes.</li>
-          <li>Created data tests and analyses using Python and Jupyter Notebook.</li>
-          <li>Retrieved and analysed data from Amazon S3 and Hadoop.</li>
-          <li>Used Airflow to execute and validate data-related processes.</li>
-          <li>Helped define and expand the regression testing scope for data; supported multiple teams as a Data QA specialist.</li>
-        </ul>
-      </div>
-    </li>
+  <div class="roles">
+    <article class="role" role="tabpanel" id="role-0" aria-labelledby="tab-0">
+      <p class="role__when px">2026 · MOST RECENT</p>
+      <h3>AI Automation / AI Enabling Team <span>Comscore</span></h3>
+      <ul>
+        <li>Built an AI QA assistant on Claude that reads Jira tickets and comments, searches the wiki, analyses requirements, writes structured QA reviews and creates Zephyr test cases.</li>
+        <li>Co-developed an extended version on an internal MCP with source-code analysis and BDD scenario generation.</li>
+        <li>Co-built a Claude + MCP + Playwright system that turns a bug ticket into a reproducible browser test.</li>
+        <li>Built a local web app so non-technical teammates could run the automated data tests themselves: it picks the environment and AWS profile, prepares the pytest config and highlights failures.</li>
+        <li>Found repetitive workflows across teams and automated them, with Copilot and Power Automate where constraints required it.</li>
+      </ul>
+    </article>
+    <article class="role" role="tabpanel" id="role-1" aria-labelledby="tab-1" hidden>
+      <p class="role__when px">2025 – 2026</p>
+      <h3>Data QA Engineer <span>Comscore</span></h3>
+      <ul>
+        <li>Tested data quality across pipelines and processes, with tests and analyses in Python and Jupyter.</li>
+        <li>Pulled and analysed data from Amazon S3 and Hadoop; ran and validated processes in Airflow.</li>
+        <li>Helped define and expand the data regression scope; supported several teams as the Data QA specialist.</li>
+      </ul>
+    </article>
+    <article class="role" role="tabpanel" id="role-2" aria-labelledby="tab-2" hidden>
+      <p class="role__when px">2024 – 2025</p>
+      <h3>QA Engineer · API &amp; Test Automation <span>Comscore</span></h3>
+      <ul>
+        <li>Moved into QA and built a strong testing foundation fast.</li>
+        <li>API and functional testing, regression design and execution.</li>
+        <li>Automated tests with Python, shell scripting and Postman, and automated previously manual checks.</li>
+        <li>Covered UI testing across teams when dedicated UI testers weren't available.</li>
+      </ul>
+    </article>
+    <article class="role" role="tabpanel" id="role-3" aria-labelledby="tab-3" hidden>
+      <p class="role__when px">2022 – 2024</p>
+      <h3>IT Technical Product Support <span>Shareablee Inc. / Comscore</span></h3>
+      <ul>
+        <li>Two years supporting a live web app, fixing issues, creating reports.</li>
+        <li>Mostly frontend fixes and improvements in Django and TypeScript, shipped without pulling in the core team.</li>
+        <li>Root-caused reported issues; built technical reports and Elasticsearch data extracts for other departments.</li>
+      </ul>
+    </article>
+  </div>
 
-    <li class="tl reveal">
-      <div class="tl__meta"><span class="tl__year">2024–2025</span></div>
-      <div class="tl__body">
-        <h3>QA Engineer / API &amp; Test Automation</h3>
-        <p class="tl__org">Comscore</p>
-        <ul>
-          <li>Transitioned into QA with little prior professional testing experience and rapidly built a strong foundation in testing principles.</li>
-          <li>Performed API and functional testing; designed and executed regression tests.</li>
-          <li>Created automated tests using Python, shell scripting and Postman.</li>
-          <li>Supported QA across multiple teams and covered UI testing when dedicated UI testers were unavailable.</li>
-          <li>Used programming skills to automate previously manual testing tasks.</li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="tl reveal">
-      <div class="tl__meta"><span class="tl__year">2022–2024</span></div>
-      <div class="tl__body">
-        <h3>IT Technical Product Support <span class="tl__note">two years on a live product</span></h3>
-        <p class="tl__org">Shareablee Inc. / Comscore</p>
-        <ul>
-          <li>Supported and troubleshot the company's web application, and fixed it rather than escalating everything.</li>
-          <li>Worked mainly on frontend issues, shipping smaller fixes and improvements without pulling in the core dev team.</li>
-          <li>Worked with Django and TypeScript while maintaining and troubleshooting the app.</li>
-          <li>Investigated reported issues, identified root causes and implemented or coordinated fixes.</li>
-          <li>Created technical reports and data extracts for other departments, including reports built on Elasticsearch data.</li>
-        </ul>
-      </div>
-    </li>
-  </ol>
-
-  <div class="edu reveal">
-    <h3 class="edu__title">Education</h3>
-    <div class="edu__grid">
-      <div class="edu__item">
-        <p class="edu__deg">Computer Science <span>(Engineering Degree)</span></p>
-        <p class="edu__school">Uniwersytet im. Adama Mickiewicza w Poznaniu</p>
-        <p class="edu__years">2019–2023</p>
-      </div>
-      <div class="edu__item">
-        <p class="edu__deg">Math–Physics–IT Profiled Highschool</p>
-        <p class="edu__school">III Liceum Ogólnokształcące im. S. Żeromskiego, Bielsko-Biała</p>
-        <p class="edu__years">2016–2019</p>
-      </div>
-    </div>
-
-    <h3 class="edu__title edu__title--mt">Certifications</h3>
-    <div class="certs">
-      <div class="cert">
-        <p class="cert__name">Certificate in Advanced English (CAE), score 194</p>
-        <p class="cert__by">Cambridge English <span>· 2018</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">QA: Game Tester</p>
-        <p class="cert__by">Udemy <span>· 2024</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">Agile Testing</p>
-        <p class="cert__by">LinkedIn <span>· 2024</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">Technical Product Management</p>
-        <p class="cert__by">Project Management Institute <span>· 2024</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">Product Management: First Steps · Customer Development · Roadmap · Strategy</p>
-        <p class="cert__by">Project Management Institute <span>· 2024</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">Scrum: The Basics &amp; Advanced</p>
-        <p class="cert__by">LinkedIn · Project Management Institute <span>· 2024</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">Design Thinking: Understanding the Process</p>
-        <p class="cert__by">Project Management Institute <span>· 2024</span></p>
-      </div>
-      <div class="cert">
-        <p class="cert__name">Design Thinking for UX Design Managers</p>
-        <p class="cert__by">LinkedIn <span>· 2024</span></p>
-      </div>
-    </div>
+  <div class="edu">
+    <div class="edu__item"><p class="px">2019 – 2023</p><h3>Computer Science, Engineering degree</h3><p>Adam Mickiewicz University, Poznań</p></div>
+    <div class="edu__item"><p class="px">CERTIFICATES</p><h3>CAE (194) · Agile Testing · Game Tester</h3><p>Technical Product Management · Scrum · Design Thinking for UX</p></div>
   </div>
 </section>
 
 <!-- ══════════ PROJECTS ══════════ -->
-<section class="section" id="projects">
-  <header class="sec-head reveal">
-    <p class="sec-kicker">04 / Inventory</p>
-    <h2 class="sec-title">Selected projects</h2>
-    <p class="sec-sub">Professional work first, then the ones I built for fun. A theme runs through the personal
-      ones: the engine is plain Python, and the model is the last thing reached for, not the first.
-      Repos on <a class="inline-link" href="https://github.com/xrvth" target="_blank" rel="noopener">github.com/xrvth</a>.</p>
+<section class="section projects" id="projects" aria-labelledby="projects-title">
+  <header class="section__head">
+    <p class="section__lv px">LV.04 / INVENTORY</p>
+    <h2 id="projects-title" class="section__title">Things I've <em>made</em></h2>
+    <p class="section__note">Work tools, my personal projects and my designs. Click a card to open it.</p>
   </header>
 
-  <div class="projects">
-
-    <article class="proj proj--wide reveal">
-      <p class="proj__label">Professional</p>
-      <h3 class="proj__title">AI-Powered UI Testing with Claude, MCP &amp; Playwright</h3>
-      <div class="chips chips--sm">
-        <span>Claude</span><span>MCP</span><span>Playwright</span><span>Python</span><span>Allure</span>
-      </div>
-      <p class="proj__desc">
-        Co-developed an automated UI testing system that uses Claude through an MCP integration to
-        analyse Jira bug tickets and autonomously create and execute reproducible browser tests.
-      </p>
-      <ul class="proj__list">
-        <li>Generates step-by-step reproduction instructions and matching Playwright code straight from a bug ticket.</li>
-        <li>Executes browser interactions, captures screenshots and test evidence, and generates Allure reports.</li>
-        <li>Maintains a persistent website knowledge base (<code>knowledge.md</code>) that the system updates as it discovers new information.</li>
-        <li>Tracks token usage and execution time per scenario.</li>
-        <li>Re-architected to persist reusable Playwright code instead of calling the LLM for every browser interaction, cutting the running cost and the energy behind it, not just the wall-clock time.</li>
+  <!-- The projects, in the order they're shown. main.js reads this list and builds the cards and the ring from it.
+       One <li> per project:
+         data-color   accent: teal, cherry, ice, sky, pink, rose, violet or gold
+         data-img     screenshot in assets/img/works/ (projects with one also ride the ring)
+         data-vid     optional preview clip in assets/video/works/, plays while the card is open
+         data-repo    optional repo link; without one the card says INTERNAL · NDA (Professional) or REPO COMING SOON
+         .kind / h3 / .sub / .desc   the label, name, subtitle and description
+         .points      the bullet points
+         .metrics     optional numbers: <li><b>value</b> label</li>; a ~ shows as ≈
+         .tags        the tag pills -->
+  <ol class="project-data" id="projectData" hidden>
+    <li data-color="teal">
+      <p class="kind">Professional</p>
+      <h3>AI UI testing</h3>
+      <p class="sub">Claude + MCP + Playwright</p>
+      <p class="desc">Co-developed a system that reads a Jira bug ticket, then writes and runs a reproducible Playwright test for it, with screenshots, video evidence and an Allure report.</p>
+      <ul class="points">
+        <li>Keeps a knowledge base of the site it tests and updates it as it learns.</li>
+        <li>Persists the generated Playwright code instead of re-prompting the model on every run.</li>
+        <li>Tracks tokens and run time per scenario.</li>
       </ul>
-      <div class="proj__wins">
-        <div><b>~32 → ~20 min</b><span>initial run time</span></div>
-        <div><b>~700k → ~600k</b><span>initial tokens</span></div>
-        <div><b>~2 min · 0 tokens</b><span>subsequent runs</span></div>
-      </div>
-    </article>
-
-    <article class="proj reveal">
-      <p class="proj__label">Professional</p>
-      <h3 class="proj__title">Web UI for Automated Data Testing</h3>
-      <div class="chips chips--sm">
-        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>pytest</span><span>AWS</span>
-      </div>
-      <p class="proj__desc">
-        A local web app built from scratch so non-technical teammates could run automated data tests
-        without touching Python or a terminal.
-      </p>
-      <ul class="proj__list">
-        <li>Pick environment and test suite; the right AWS profile is selected automatically.</li>
-        <li>Auto-generates required data such as S3 dates and paths, and prepares the pytest config.</li>
-        <li>Launches tests from the interface and shows pass/fail counts and pass percentage.</li>
-        <li>Highlights failed areas in the logs, with log download and PNG export for sharing.</li>
-        <li>Checks AWS profile login and authentication status.</li>
+      <ul class="metrics">
+        <li><b>~32 → ~20 min</b> first run</li>
+        <li><b>~2 min</b> reruns</li>
+        <li><b>0</b> tokens on reruns</li>
       </ul>
-    </article>
-
-    <article class="proj reveal">
-      <p class="proj__label">Professional</p>
-      <h3 class="proj__title">AI-powered QA Review Agent</h3>
-      <div class="chips chips--sm">
-        <span>Claude</span><span>Jira</span><span>Zephyr</span><span>MCP</span>
-      </div>
-      <p class="proj__desc">
-        An agent that automated a significant part of the QA Review preparation process, end to end.
-      </p>
-      <ol class="proj__steps">
-        <li>Reads a Jira ticket and its comments</li>
-        <li>Searches relevant Wiki documentation</li>
-        <li>Analyses the requirements</li>
-        <li>Generates a structured QA Review</li>
-        <li>Identifies relevant testing scenarios</li>
-        <li>Creates Zephyr test cases and reproduction steps</li>
-        <li>Generates the matching Wiki documentation</li>
-      </ol>
-      <p class="proj__desc">Later expanded with my manager onto an internal MCP for source-code analysis and BDD scenario generation.</p>
-    </article>
-
-    <article class="proj proj--wide proj--personal reveal">
-      <p class="proj__label proj__label--alt">Personal · biggest side project</p>
-      <h3 class="proj__title">TwisteOptimizer</h3>
-      <div class="chips chips--sm">
-        <span>Python</span><span>SQLite</span><span>Vanilla JS</span><span>CSS</span><span>Web scraping</span><span>GPL&nbsp;v3</span>
-      </div>
-      <p class="proj__desc">
-        A (currently) offline planner for <em>Disney Twisted-Wonderland</em> that answers two questions about
-        <em>your</em> account, not the game itself: is this card worth pulling for me, and would
-        levelling it actually help? ~10k lines, no frameworks and no dependencies. The HTTP server is
-        Python standard library only.
-      </p>
-      <ul class="proj__list">
-        <li>Scrapes and joins three sources: 514 cards from the EN wiki, Japanese tier rankings from kamigame, and the official game API for live banners.</li>
-        <li>Matches Japanese card names onto English ones (~99% exact, the rest by a similarity pass scoped per character); anything still unmatched is surfaced rather than guessed at.</li>
-        <li>Three interchangeable scoring models that that disagree on purpose (gap-filling, community tier and exam-output simulation), each showing the arithmetic behind it.</li>
-        <li>Team optimizer builds your best five for an exam or a specific story battle, scoring elements that <em>beat</em> the enemy.</li>
-        <li>Seven dorm themes, custom form controls, a canvas overlay scrollbar and a full help guide.</li>
-        <li>Hand-authored SVG artwork, with every accent exposed as an RGB triplet so ~60 glows and washes follow the active theme at their authored opacity.</li>
+      <ul class="tags"><li>Claude</li><li>MCP</li><li>Playwright</li><li>Python</li><li>Allure</li></ul>
+    </li>
+    <li data-color="sky">
+      <p class="kind">Professional</p>
+      <h3>QA review agent</h3>
+      <p class="sub">Jira → wiki → Zephyr</p>
+      <p class="desc">An agent that took most of the QA review prep off people's desks: it reads a ticket and comments, searches the wiki, analyses requirements and writes the review.</p>
+      <ul class="points">
+        <li>Generates structured QA reviews and test scenarios.</li>
+        <li>Creates Zephyr test cases with reproduction steps.</li>
+        <li>Later extended on an internal MCP with source-code analysis and BDD scenarios.</li>
       </ul>
-      <p class="proj__desc proj__desc--note">
-        The settings screen separates what's fact from the game, what's someone's opinion converted to
-        numbers, and which constants are just judgement calls, because those are three different kinds
-        of input.
-      </p>
-      <a class="proj__repo" href="https://github.com/xrvth/TwisteOptimizer" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
-
-    <article class="proj proj--personal reveal">
-      <p class="proj__label proj__label--alt">Personal</p>
-      <h3 class="proj__title">Baimo</h3>
-      <div class="chips chips--sm">
-        <span>Python</span><span>scikit-learn</span><span>NLP</span><span>Statistics</span><span>Claude</span>
-      </div>
-      <p class="proj__desc">
-        A wellbeing companion that reads how you write, only says what it can prove, and admits when
-        it doesn't know. This is the Baymax attempt, finally.
-      </p>
-      <ul class="proj__list">
-        <li>A lexicon reader scores free text on three axes, handling negation, intensity, contrast and phrases, so "not stressed" reads calm and "a bit tired" differs from "utterly exhausted".</li>
-        <li>Because the reading is independent of the sliders, it can notice you rated the day a 7 then wrote about it like it was a 3, then says so as an observation.</li>
-        <li>No claim escapes without passing a significance test and a minimum effect size, so it stays quiet for the first week instead of inventing insight from three Mondays.</li>
-        <li>Energy forecast is a calibrated scikit-learn classifier split by person.</li>
-        <li>Reports ROC AUC 0.700 instead of a 0.500 random-guess baseline, and prints the reliability table. Tomorrow is hard to predict and 0.70 is a "fair" performance.</li>
-        <li>Crisis language overrides the tone entirely and it stops being a mood tracker.</li>
+      <ul class="tags"><li>Claude</li><li>MCP</li><li>Jira</li><li>Zephyr</li></ul>
+    </li>
+    <li data-color="cherry" data-img="twisteoptimizer.jpg" data-vid="twisteoptimizer.webm" data-repo="https://github.com/xrvth/TwisteOptimizer">
+      <p class="kind">Personal · biggest</p>
+      <h3>TwisteOptimizer</h3>
+      <p class="sub">A planner for Twisted-Wonderland</p>
+      <p class="desc">Answers two questions about your own account: is this card worth pulling for me, and would levelling it help? ~10k lines, no frameworks, standard-library HTTP server.</p>
+      <ul class="points">
+        <li>Scrapes and joins 514 cards from the EN wiki, Japanese tier lists and the live game API.</li>
+        <li>Three scoring models, each showing its arithmetic.</li>
+        <li>Seven dorm themes and hand-authored SVG art.</li>
       </ul>
-      <p class="proj__soon">Repo goes public soon.</p>
-    </article>
-
-    <article class="proj proj--personal reveal">
-      <p class="proj__label proj__label--alt">Personal</p>
-      <h3 class="proj__title">Tender</h3>
-      <div class="chips chips--sm">
-        <span>Python</span><span>MCP</span><span>SQLite</span><span>Open-Meteo</span><span>Claude</span>
-      </div>
-      <p class="proj__desc">
-        An MCP server that reasons about houseplant care. Most plant apps are a watering timer;
-        this one models why a plant may need water on a given day, based on mutliple factors.
-      </p>
-      <ul class="proj__list">
-        <li>Watering intervals are derived. A snake plant's textbook 21 days becomes 43 in an 18cm pot, low light, January dormancy and a heated flat, with every adjustment listed in plain language.</li>
-        <li>Indoor humidity comes from physics: the Magnus–Tetens saturation curve over live forecast data.</li>
-        <li>That distinction lets the diagnostic engine separate "your air is dry" from "you are underwatering" - two problems with near-identical symptoms, but opposite fixes.</li>
-        <li>Diagnosis scores every cause on symptom fit and thirteen circumstantial signals from that specific plant's history, then returns a <b>discriminator</b>: a physical check that tells the rival causes apart.</li>
-        <li>Carries a biological aging rule, so one yellow bottom leaf on a healthy plant comes back as <em>nothing is wrong</em>, which is the right answer more often than the alarming ones.</li>
+      <ul class="tags"><li>Python</li><li>SQLite</li><li>Vanilla JS</li><li>SVG</li><li>GPL v3</li></ul>
+    </li>
+    <li data-color="teal" data-img="tender.jpg" data-vid="tender.webm" data-repo="https://github.com/xrvth/tender">
+      <p class="kind">Personal</p>
+      <h3>Tender</h3>
+      <p class="sub">An MCP server for houseplant care</p>
+      <p class="desc">Models why a plant needs water on a given day instead of running a timer, and diagnoses problems by telling rival causes apart.</p>
+      <ul class="points">
+        <li>Pot size, light, season and heating can turn a textbook 21 days into 43, with every adjustment explained.</li>
+        <li>Indoor humidity from the Magnus–Tetens curve instead of live forecasts.</li>
+        <li>Returns a physical check that separates two causes with the same symptoms.</li>
       </ul>
-      <a class="proj__repo" href="https://github.com/xrvth/tender" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
-
-    <article class="proj proj--personal reveal">
-      <p class="proj__label proj__label--alt">Personal</p>
-      <h3 class="proj__title">ShelfCheck</h3>
-      <div class="chips chips--sm">
-        <span>Python</span><span>Steam API</span><span>SteamSpy</span><span>Claude</span>
-      </div>
-      <p class="proj__desc">
-        Will you actually play it, or will it just sit there? Name a game on Steam and it measures the
-        candidate against the games you already own, then tells you your fair price: the number
-        at which it would be worth it to you, on your own historical numbers.
-      </p>
-      <ul class="proj__list">
-        <li>Weighs four components (value, follow-through, taste match, community) with community deliberately the smallest input, because the question is whether <em>you</em> will play it.</li>
-        <li>Projects playtime from the games you own that are most similar, weighted by similarity squared so the closest match instead of being averaged.</li>
-        <li>Gathers evidence on <b>both sides</b> and lets the against-column override the score outright. Without that, a good-value game with six unplayed lookalikes still scores well and the whole thing becomes an elaborate way of saying "yes, buy it".</li>
-        <li>Four named overrides can fire, including downgrading a <em>buy</em> when there isn't enough data to tell someone to spend money.</li>
+      <ul class="tags"><li>Python</li><li>MCP</li><li>SQLite</li><li>Open-Meteo</li></ul>
+    </li>
+    <li data-color="pink" data-img="korean-study.jpg" data-vid="korean-study.webm">
+      <p class="kind">Personal · learning</p>
+      <h3>딸기 샌드</h3>
+      <p class="sub">Daily Korean &amp; Japanese revision</p>
+      <p class="desc">The study app that I use myself: one mixed session a day with spaced repetition, grammar, conjugation drills and listening from actual books.</p>
+      <ul class="points">
+        <li>18 decks with audio and 28 grammar units that unlock as you pass them.</li>
+        <li>Conjugation gym, sentence builder, dictation and a 60-second speed round.</li>
+        <li>Japanese mode alongside Korean.</li>
       </ul>
-      <a class="proj__repo" href="https://github.com/xrvth/shelfcheck" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
+      <ul class="tags"><li>JavaScript</li><li>SRS</li><li>Web Speech</li></ul>
+    </li>
+    <li data-color="rose" data-img="bellefleur.jpg" data-vid="bellefleur.webm">
+      <p class="kind">Personal · design</p>
+      <h3>Maison Bellefleur</h3>
+      <p class="sub">A fairy-tale hand cream shop</p>
+      <p class="desc">A scroll-driven shop for seven hand creams, each one based on a fairy tale. One 3D tube follows you down the page, turning and changing its label from princess to princess.</p>
+      <ul class="points">
+        <li>A three.js tube carried through every section with GSAP ScrollTrigger, re-dressed for each cream.</li>
+        <li>A princess atelier that recolours the tube and swaps its cap, with drag to turn.</li>
+        <li>A swipeable vanity of all seven creams and a working bag.</li>
+      </ul>
+      <ul class="tags"><li>three.js</li><li>GSAP</li><li>ScrollTrigger</li><li>CSS</li></ul>
+    </li>
+    <li data-color="gold" data-img="seraphine.jpg" data-vid="seraphine.webm">
+      <p class="kind">Personal · design</p>
+      <h3>Seraphine Atelier</h3>
+      <p class="sub">A fashion house campaign, AW26</p>
+      <p class="desc">An editorial site for a concept fashion house and its collection: a kaleidoscope hero that turns as you scroll, then the campaign, the films and the signature pieces.</p>
+      <ul class="points">
+        <li>Canvas kaleidoscope hero driven by scroll, with a counting loader in front.</li>
+        <li>Chaptered sections, short films that play in view and a moodboard you can shuffle.</li>
+        <li>No frameworks: one script and one stylesheet.</li>
+      </ul>
+      <ul class="tags"><li>Canvas</li><li>Video</li><li>Vanilla JS</li><li>CSS</li></ul>
+    </li>
+    <li data-color="gold" data-img="maison-estate.jpg" data-vid="maison-estate.webm">
+      <p class="kind">Personal · design</p>
+      <h3>Atrium</h3>
+      <p class="sub">A private real-estate advisory</p>
+      <p class="desc">A quiet-luxury site for an estate agency: a film of the house behind the headline, then the residences on offer, the collection and how the agency works.</p>
+      <ul class="points">
+        <li>Video hero with line-by-line title reveals.</li>
+        <li>A before-and-after slider that drags a floor plan into the finished home.</li>
+        <li>Featured listings, a photo collection and a private-viewing form.</li>
+      </ul>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>Video</li></ul>
+    </li>
+    <li data-color="rose" data-img="umbra.jpg" data-repo="https://github.com/xrvth/umbra">
+      <p class="kind">Personal · game</p>
+      <h3>The Project &amp; Grimoire</h3>
+      <p class="sub">My visual novel, its engine and its story bible</p>
+      <p class="desc">A small visual-novel engine in Python and pygame that plays a story written in JSON. And 'Grimoire', a story bible for the game's characters, factions and lore.</p>
+      <ul class="points">
+        <li>Soft-focus colour grade, drifting petals, frosted dialogue panels.</li>
+        <li>Grimoire stores everything as plain JSON the game can read directly.</li>
+        <li>Currently ongoing.</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>pygame-ce</li><li>JSON</li><li>Writing</li></ul>
+    </li>
+    <li data-color="violet" data-img="dawn-armor-shell.jpg" data-vid="dawn-armor-shell.webm" data-repo="https://github.com/xrvth/dawn-armor-shell">
+      <p class="kind">Personal · Linux</p>
+      <h3>Dawn Armor Shell</h3>
+      <p class="sub">Hyprland desktop themes</p>
+      <p class="desc">Quickshell bars for Hyprland, themed on Twisted-Wonderland cards, each with its own palette, fonts, ornaments and particles.</p>
+      <ul class="points">
+        <li>A liquid-filled sigil showing battery or disk, sloshing when it changes.</li>
+        <li>Perosnalized window frames.</li>
+      </ul>
+      <ul class="tags"><li>QML</li><li>Hyprland</li><li>Shaders</li></ul>
+    </li>
+    <li data-color="cherry" data-img="pencils-down.jpg" data-vid="pencils-down.webm">
+      <p class="kind">Personal · art</p>
+      <h3>Pencils Down</h3>
+      <p class="sub">One drawing prompt a day</p>
+      <p class="desc">A daily drawing prompt: a character, a situation and a skill to focus on. You can pick how big to go, start the clock, and when it runs out you ship it, whether it's finished or not.</p>
+      <ul class="points">
+        <li>Three tiers: R is a 30-minute sketch, SR a 2-hour rendered bust, SSR a full card over 3 days.</li>
+        <li>Continue an unfinished piece or redraw an old prompt, with one reroll a day.</li>
+        <li>Every shipped piece keeps its time, rating and the lesson you wrote down, on a day-by-day grid.</li>
+      </ul>
+      <ul class="tags"><li>JS</li><li>Art practice</li><li>Krita</li></ul>
+    </li>
+    <li data-color="sky" data-img="shelfcheck.jpg" data-repo="https://github.com/xrvth/shelfcheck">
+      <p class="kind">Personal</p>
+      <h3>ShelfCheck</h3>
+      <p class="sub">Will you actually play it?</p>
+      <p class="desc">Measures a Steam game against the ones you already own and gives you your fair price, based on your own play history.</p>
+      <ul class="points">
+        <li>Projects playtime from the most similar games you own.</li>
+        <li>An against-column that can override the score outright.</li>
+        <li>Refuses to say "buy" when there isn't enough data.</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>Steam API</li><li>Stats</li></ul>
+    </li>
+  </ol>
 
-    <article class="proj proj--sm reveal">
-      <p class="proj__label proj__label--alt">Personal</p>
-      <h3 class="proj__title">MineCppraft</h3>
-      <div class="chips chips--sm"><span>Unreal Engine</span><span>C++</span></div>
-      <p class="proj__desc">A Minecraft-inspired game built in Unreal Engine and C++. Yes, the name is a pun. No, I'm not sorry.</p>
-      <a class="proj__repo" href="https://github.com/xrvth/MineCppraft" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
-
-    <article class="proj proj--sm reveal">
-      <p class="proj__label proj__label--alt">Academic</p>
-      <h3 class="proj__title">Microshell</h3>
-      <div class="chips chips--sm"><span>C</span></div>
-      <p class="proj__desc">First-year university project: a simple microshell in C imitating basic zsh functionality.</p>
-      <a class="proj__repo" href="https://github.com/xrvth/Microshell-Project" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
-
-    <article class="proj proj--sm reveal">
-      <p class="proj__label proj__label--alt">Academic</p>
-      <h3 class="proj__title">Persistent Homology</h3>
-      <div class="chips chips--sm"><span>Python</span></div>
-      <p class="proj__desc">University project applying persistent homology. Topology, but make it computational.</p>
-      <a class="proj__repo" href="https://github.com/xrvth/Persistent-Homology" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
-
-    <article class="proj proj--sm reveal">
-      <p class="proj__label proj__label--alt">Academic</p>
-      <h3 class="proj__title">News Website Mockup</h3>
-      <div class="chips chips--sm"><span>HTML</span><span>CSS</span></div>
-      <p class="proj__desc">Visual design and implementation of a news website, my first proper taste of frontend design.</p>
-      <a class="proj__repo" href="https://github.com/xrvth/HTML-CSS-Mockup-Webpage" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        View repo
-      </a>
-    </article>
-
+  <div class="orbit" id="orbit" aria-label="Project carousel">
+    <div class="orbit__inner" id="orbitInner"></div>
+    <div class="orbit__floor" aria-hidden="true"></div>
   </div>
-</section>
 
-<!-- ══════════ OFF THE CLOCK ══════════ -->
-<section class="section section--tint" id="offclock">
-  <header class="sec-head reveal">
-    <p class="sec-kicker">05 / Side quests</p>
-    <h2 class="sec-title">Off the clock</h2>
-    <p class="sec-sub">The part of a CV nobody has room for.</p>
-  </header>
-
-  <div class="fun">
-    <article class="funcard funcard--blue reveal">
-      <span class="funcard__ico" aria-hidden="true">⌨️</span>
-      <h3>Programming</h3>
-      <p>My job is also my hobby, which I know is a bit cringe, but it also is just true. I have been writing
-        code since I was around 8, and I still open an editor at weekends. Every personal project above
-        exists because I wanted to find out whether the idea would actually work.</p>
-      <div class="chips chips--sm"><span>Python</span><span>C++</span><span>Side projects</span><span>Reading source</span></div>
-    </article>
-
-    <article class="funcard reveal">
-      <span class="funcard__ico" aria-hidden="true">🎮</span>
-      <h3>Games</h3>
-      <p>Twisted Wonderland, Morrowind, Sally Face, Warframe, Prince of Persia, Cyberpunk 2077, Honkai: Star Rail, Overwatch. And of course many more.
-        I liked TWST enough to <a class="inline-link" href="#projects">build it a planner</a>, then
-        wrote it a landing page telling people they are allowed to ignore the whole thing.
-        Not everyone likes min-maxing and I don't judge.</p>
-      <div class="chips chips--sm"><span>TWST</span><span>TES</span><span>SF</span><span>CP2077</span></div>
-    </article>
-
-    <article class="funcard reveal">
-      <span class="funcard__ico" aria-hidden="true">🖊️</span>
-      <h3>Drawing</h3>
-      <p>Digital art, mostly character work, plus vector for anything that has to scale or be edited
-        later. TwisteOptimizer's entire visual identity is hand-authored SVG. The chibi at the top of
-        this page is hand-drawn by yours truly.</p>
-      <div class="chips chips--sm"><span>Digital Art</span><span>Computer Graphics</span><span>SVG</span></div>
-    </article>
-
-    <article class="funcard reveal">
-      <span class="funcard__ico" aria-hidden="true">🎀</span>
-      <h3>Cosplay &amp; cons</h3>
-      <p>I cosplay, I go to conventions, and my figurine, manga and merchandise shelf is getting out of hand.
-        Cosplay is the one hobby that makes me practice my soft skills,
-        interacting with people.</p>
-      <div class="chips chips--sm"><span>Cosplay</span><span>Conventions</span><span>Figure collecting</span></div>
-    </article>
-
-    <article class="funcard reveal">
-      <span class="funcard__ico" aria-hidden="true">📊</span>
-      <h3>Data &amp; machine learning</h3>
-      <p>Give me a messy dataset and I will lose an evening happily. The ML side is a
-        real interest: Baimo's forecast is a calibrated classifier I trained and
-        evaluated myself, and the most useful thing I learned building it was how to split the data so
-        the model could not cheat.</p>
-      <div class="chips chips--sm"><span>Python</span><span>Jupyter</span><span>scikit-learn</span><span>SQL</span></div>
-    </article>
-
-    <article class="funcard reveal">
-      <span class="funcard__ico" aria-hidden="true">🐧</span>
-      <h3>Open source &amp; Linux</h3>
-      <p>Kubuntu since I was 3, which is to say since I have been using a computer at all. I am
-        all about open source, as most of my projects are GPL v3 on purpose, because code
-        you can read and change is better than the code you cannot, and a community deserves tools
-        they can use and modify.
-      </p>
-      <div class="chips chips--sm"><span>Kubuntu</span><span>Linux</span><span>GPL v3</span></div>
-    </article>
+  <div class="showcase" id="showcase" aria-live="polite">
+    <button class="btn3d" id="prevProject" type="button" aria-label="Previous project">
+      <span class="btn3d__top" aria-hidden="true">❮</span><span class="btn3d__bottom"></span><span class="btn3d__base"></span>
+    </button>
+    <article class="pcard" id="pcard"></article>
+    <button class="btn3d" id="nextProject" type="button" aria-label="Next project">
+      <span class="btn3d__top" aria-hidden="true">❯</span><span class="btn3d__bottom"></span><span class="btn3d__base"></span>
+    </button>
   </div>
-    </article>
+  <p class="showcase__count px" id="projectCount">01 / 01</p>
+
+  <!-- GitHub glitch card -->
+  <div class="gh-wrap">
+    <div class="gh-card">
+      <div class="gh-card__visual" aria-hidden="true"></div>
+      <a class="gh-card__avatar" href="https://github.com/xrvth" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <div class="gh-card__body">
+        <p class="gh-card__name glitch" data-text="xrvth">xrvth</p>
+        <p class="gh-card__role px">CODE LIVES HERE</p>
+        <div class="gh-card__stats">
+          <div><span class="px">PUBLIC REPOS</span><b class="glitch" data-text="—" id="ghRepos">—</b></div>
+          <div><span class="px">FAV LICENCE</span><b class="glitch" data-text="GPL v3">GPL v3</b></div>
+        </div>
+        <a class="gh-card__btn" href="https://github.com/xrvth" target="_blank" rel="noopener" data-text="VIEW_ON_GITHUB"><span>VIEW_ON_GITHUB</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ══════════ CONTACT ══════════ -->
-<section class="section" id="contact">
-  <header class="sec-head reveal">
-    <p class="sec-kicker">06 / Say hi</p>
-    <h2 class="sec-title">Let's talk</h2>
-    <p class="sec-sub">Open to QA automation, SDET and AI-automation roles.</p>
+<div class="gate" id="gate">
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <p class="section__lv px">LV.05 / SAVE POINT</p>
+  <h2 id="contact-title" class="contact__title">Let's <span class="script">talk</span></h2>
+  <p class="contact__lead">Open to frontend, QA automation, SDET, Python and AI-automation roles.</p>
+
+  <a class="blob-btn" href="mailto:juliamariaziemba@gmail.com">
+    <span class="blob-btn__wrap"><span class="blob-btn__label">Write to me</span>
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><i class="c c5"></i><i class="c c6"></i><i class="c c7"></i><i class="c c8"></i>
+    </span>
+  </a>
+
+  <div class="contact__links">
+    <a class="btn-glint" href="mailto:juliamariaziemba@gmail.com"><span class="btn-glint__t" data-letters>Email</span></a>
+    <a class="btn-glint" href="https://github.com/xrvth" target="_blank" rel="noopener"><span class="btn-glint__t" data-letters>GitHub</span></a>
+    <a class="btn-glint" href="https://www.linkedin.com/in/xrvth" target="_blank" rel="noopener"><span class="btn-glint__t" data-letters>LinkedIn</span></a>
+    <!--
+    <a class="btn-glint" href="ART_URL" target="_blank" rel="noopener"><span class="btn-glint__t" data-letters>Art</span></a> -->
+  </div>
+  <a class="contact__next px" href="#studio">Here for a commission? Keep going <span aria-hidden="true">↓</span></a>
+</section>
+
+<!-- ══════════ STUDIO / COMMISSIONS: revealed through a portal as you keep scrolling ══════════ -->
+<div class="gate__runway" aria-hidden="true"></div>
+<div class="gate__flash" id="gateFlash" aria-hidden="true"></div>
+<div class="gate__over" id="gateOver">
+<section class="section studio" id="studio" aria-labelledby="studio-title">
+  <header class="section__head">
+    <p class="section__lv px">LV.06 / SIDE QUEST</p>
+    <h2 id="studio-title" class="section__title">Need something <em>built?</em></h2>
+    <p class="section__note">I take on private projects. You tell me the idea; I design it, build it, test it properly and hand it over with notes.</p>
   </header>
 
-  <div class="contact">
-    <div class="contact__links reveal">
-      <a class="clink" href="mailto:juliamariaziemba@gmail.com">
-        <span class="clink__ico" aria-hidden="true">✉</span>
-        <span class="clink__body"><b>Email</b><small>juliamariaziemba@gmail.com</small></span>
-        <span class="clink__go" aria-hidden="true">→</span>
-      </a>
-      <a class="clink" href="https://github.com/xrvth" target="_blank" rel="noopener">
-        <span class="clink__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        </span>
-        <span class="clink__body"><b>GitHub</b><small>github.com/xrvth</small></span>
-        <span class="clink__go" aria-hidden="true">→</span>
-      </a>
-      <a class="clink" href="https://www.linkedin.com/in/xrvth" target="_blank" rel="noopener">
-        <span class="clink__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.65h.05A4.16 4.16 0 0 1 16.6 8.7c4 0 4.4 2.5 4.4 5.8V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9Z"/></svg>
-        </span>
-        <span class="clink__body"><b>LinkedIn</b><small>linkedin.com/in/xrvth</small></span>
-        <span class="clink__go" aria-hidden="true">→</span>
-      </a>
-    </div>
+  <div class="offers">
+    <article class="offer">
+      <span class="offer__border" aria-hidden="true"></span>
+      <div class="offer__head"><span class="px">TIER · SITE</span><h3>Websites</h3><p>Portfolios, small-business pages, shop and catalogue prototypes.</p></div>
+      <hr>
+      <ul class="offer__list">
+        <li>Designed by me, not from a template</li>
+        <li>Fast, accessible, works on phones</li>
+        <li>Bilingual if you need it (EN / PL)</li>
+        <li>Easy to edit content afterwards</li>
+      </ul>
+      <a class="offer__btn" href="mailto:juliamariaziemba@gmail.com?subject=Website%20project">Request a site</a>
+    </article>
+    <article class="offer offer--feature">
+      <span class="offer__border" aria-hidden="true"></span>
+      <div class="offer__head"><span class="px">TIER · TOOL</span><h3>Tools &amp; automation</h3><p>The repetitive thing you do every week, done for you.</p></div>
+      <hr>
+      <ul class="offer__list">
+        <li>Python scripts and small internal web tools</li>
+        <li>Test automation with pytest / Playwright</li>
+        <li>AI agents only if they earn their cost</li>
+        <li>Documented and tested before hand-off</li>
+      </ul>
+      <a class="offer__btn" href="mailto:juliamariaziemba@gmail.com?subject=Tool%20%2F%20automation%20project">Request automation</a>
+    </article>
+    <article class="offer">
+      <span class="offer__border" aria-hidden="true"></span>
+      <div class="offer__head"><span class="px">TIER · APP</span><h3>Apps &amp; trackers</h3><p>Study apps, habit trackers, PWAs and small desktop tools.</p></div>
+      <hr>
+      <ul class="offer__list">
+        <li>No account needed, data stays with you</li>
+        <li>Designed UI if you want it</li>
+        <li>Built in JavaScript or Python</li>
+      </ul>
+      <a class="offer__btn" href="mailto:juliamariaziemba@gmail.com?subject=App%20project">Pitch an idea</a>
+    </article>
+  </div>
 
-    <form class="contact__form panel reveal" id="contactForm" novalidate>
-      <p class="form__hint">This opens your mail app with the message pre-filled.</p>
-      <div class="field">
-        <label for="cf-name">Your name</label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Ada Lovelace">
-      </div>
-      <div class="field">
-        <label for="cf-subject">Subject</label>
-        <input id="cf-subject" name="subject" type="text" required placeholder="QA Automation role at …">
-      </div>
-      <div class="field">
-        <label for="cf-msg">Message</label>
-        <textarea id="cf-msg" name="message" rows="5" required placeholder="Hi Julia, we're hiring for…"></textarea>
-      </div>
-      <button class="btn btn--primary btn--full" type="submit">
-        Send message
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6"/></svg>
-      </button>
-      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-    </form>
+  <div class="steps-row">
+    <ol class="steps">
+      <li><span class="px">01</span><b>Tell me</b> what you need and who it's for.</li>
+      <li><span class="px">02</span><b>Quote</b>: scope, timeline and price, in writing, let's negotiate.</li>
+      <li><span class="px">03</span><b>Build</b>, with a preview you can click through, before we call it done.</li>
+      <li><span class="px">04</span><b>Hand-off</b>: tested, documented, yours.</li>
+    </ol>
   </div>
 </section>
+</div>
+</div>
 
 </main>
 
-<footer class="site-footer">
-  <p>© <span id="year">2026</span> Julia Ziemba · Built by hand with HTML, CSS and a lot of blue.</p>
-  <button class="totop" id="toTop" type="button" aria-label="Back to top">↑</button>
+<footer class="footer">
+  <span class="footer__sig">Julia</span>
+  <p>© 2026 Julia Ziemba</p>
+  <a class="px footer__top" href="#home">↑ BACK TO START</a>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/js/main.js"></script>
+<script src="assets/js/liquid.js?v=1127" defer></script>
+<script src="assets/js/main.js?v=1130b" defer></script>
 </body>
 </html>
