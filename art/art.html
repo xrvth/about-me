@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pl" data-lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria — Julia Ziemba</title>
+  <meta name="description" content="Galeria prac Julii Ziemby: identyfikacja wizualna, ilustracja, szkice, fotografia, UI, kostium i 3D.">
+  <meta name="author" content="Julia Ziemba">
+  <script>try{if(localStorage.getItem("ink-lang")==="en"){document.documentElement.lang="en";document.documentElement.dataset.lang="en"}}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Grenze+Gotisch:wght@400;500&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cabinet.css?v=1204s">
+</head>
+<body id="top">
+
+<a class="skip" href="#main"><span lang="pl">Przejdź do treści</span><span lang="en">Skip to content</span></a>
+
+<!-- language switch (i18n.js) — polish first -->
+<div class="lang-switch" data-persist role="group" aria-label="Język / Language">
+  <button type="button" data-lang-set="pl" aria-pressed="true">PL</button>
+  <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+</div>
+
+<!-- music box: hidden player + the little record in the corner (music.js) -->
+<audio id="song" data-persist src="song/Agnes Obel - Under Giant Trees (Official Audio).mp3" loop preload="auto"></audio>
+<button id="song-toggle" data-persist class="music-box" type="button" aria-pressed="false" title="Agnes Obel — Under Giant Trees">
+  <span class="record" aria-hidden="true"></span>
+  <span class="type"><span class="label">graj</span> &#9834;</span>
+</button>
+<!-- back to the top (gallery.js shows it once you've scrolled a bit) -->
+<a class="to-top" data-persist href="#top" aria-label="Do góry / Back to top"><span aria-hidden="true">&uarr;</span> <span class="type"><span lang="pl">do góry</span><span lang="en">back up</span></span></a>
+<script src="i18n.js" data-persist></script>
+<script src="music.js?v=1204w" defer data-persist></script>
+<script src="transition.js" defer data-persist></script>
+<script src="gallery.js" defer data-persist></script>
+
+<!-- boiling-ink filters, used by .boil -->
+<svg class="filters" aria-hidden="true" data-persist>
+  <filter id="boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="boil-3"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+</svg>
+
+<div class="page">
+
+  <header class="masthead">
+    <img class="deco wings" src="img/batwings.jpg" alt="">
+    <img class="deco sway hide-sm" src="img/keyring.jpg" alt="" style="left:10px; top:-10px; width:110px; --r:3deg">
+    <img class="deco hide-sm" src="img/clock-ornate.jpg" alt="" style="right:-20px; top:40px; width:190px; opacity:.8">
+    <p class="kicker"><span lang="pl">galeria &mdash; uwaga, świeża farba</span><span lang="en">the gallery &mdash; mind the paint</span></p>
+    <h1 class="boil">Julia Ziemba</h1>
+    <p class="motto"><span lang="pl">siedem sal, każda w innej technice</span><span lang="en">seven rooms, one medium each</span></p>
+    <nav aria-label="Menu">
+      <ul class="nav">
+        <li><a href="index.html"><span lang="pl">pracownia</span><span lang="en">studio</span></a></li>
+        <li><a href="art.html" aria-current="page"><span lang="pl">galeria</span><span lang="en">gallery</span></a></li>
+        <li><a class="nav__out" href="../index.html"><span lang="pl">portfolio IT</span><span lang="en">IT portfolio</span> <span aria-hidden="true">&#8599;</span></a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<nav class="chapters" aria-label="Sale galerii">
+  <ol class="chapters__list type">
+        <li><a href="#identyfikacja"><span lang="pl">Identyfikacja</span><span lang="en">Identity</span></a></li>
+        <li><a href="#promocja"><span lang="pl">Promocja</span><span lang="en">Promo</span></a></li>
+        <li><a href="#ilustracja"><span lang="pl">Ilustracja</span><span lang="en">Illustration</span></a></li>
+        <li><a href="#szkicownik"><span lang="pl">Szkicownik</span><span lang="en">Sketchbook</span></a></li>
+        <li><a href="#fotografia"><span lang="pl">Fotografia</span><span lang="en">Photography</span></a></li>
+        <li><a href="#ui"><span lang="pl">UI i strony</span><span lang="en">UI &amp; web</span></a></li>
+        <li><a href="#kostium"><span lang="pl">Kostium i 3D</span><span lang="en">Costume &amp; 3D</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<div class="page">
+
+  <!-- ===== identity ===== -->
+  <section id="identyfikacja" class="room" data-group>
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala I</span><span lang="en">room I</span></span>
+      <h2><span lang="pl">Identyfikacja wizualna</span><span lang="en">Visual identity</span></h2>
+      <p lang="pl" class="sub">Logo kolektywu muzycznego VOID: znak, który od lat rośnie razem z zespołem i pojawia się w jego teledyskach.</p>
+      <p lang="en" class="sub">The logo of the VOID music collective: a mark that has grown with the team for years and appears in its music videos.</p>
+    </div>
+
+    <div class="stage">
+      <img class="deco curtains" src="img/curtains-red.jpg" alt="">
+      <figure class="piece featured" data-full="works/identyfikacja/void-nowe.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-nowe-t.jpg" width="760" height="760" loading="lazy" alt="VOID — logo" data-alt-pl="VOID — logo" data-alt-en="VOID — logo">
+        <figcaption class="plate"><strong><span lang="pl">VOID — logo</span><span lang="en">VOID — logo</span></strong><span class="type"><span lang="pl">Illustrator &middot; najnowsza wersja</span><span lang="en">Illustrator &middot; newest version</span></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="case">
+      <div class="card ruled case__why">
+        <span class="type eyebrow"><span lang="pl">z notatek do klienta</span><span lang="en">from my notes to the client</span></span>
+        <h3><span lang="pl">Dlaczego stopniowo?</span><span lang="en">Why gradually?</span></h3>
+        <p lang="pl" class="quote">„Marka VOID kojarzy się dziś z logo z gwiazdką i orbitą, które pojawiło się już w wydanych teledyskach. Dlatego polecam stopniowe przechodzenie z jednego logo na drugie: odbiorcy oswoją się z nowym znakiem dzięki temu, że znają poprzedni, a marka zachowa ciągłość rozpoznawalności.”</p>
+      <p lang="en" class="quote">“Today the VOID brand is tied to the logo with the star and the orbit, which already appears in released music videos. So I recommend moving from one logo to the other gradually: the audience will get used to the new mark because they know the old one, and the brand keeps its recognisability.”</p>
+        <p lang="pl">Przez lata powstało wiele wersji: na jasne i ciemne tło, monogramy, warianty kolorystyczne.</p>
+      <p lang="en">Over the years there have been many versions: for light and dark backgrounds, monograms and colour variants.</p>
+      </div>
+      <div class="salon salon--tight">
+      <figure class="piece" data-full="works/identyfikacja/void-logo.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-logo-t.jpg" width="760" height="760" loading="lazy" alt="Poprzednia wersja logo" data-alt-pl="Poprzednia wersja logo" data-alt-en="Previous version of the logo">
+        <figcaption class="plate"><strong><span lang="pl">Poprzednia wersja</span><span lang="en">Previous version</span></strong><span class="type"><span lang="pl">Illustrator &middot; z teledysków</span><span lang="en">Illustrator &middot; seen in the music videos</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/identyfikacja/void-wzor.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-wzor-t.jpg" width="577" height="760" loading="lazy" alt="Pierwsze szkice znaku" data-alt-pl="Pierwsze szkice znaku" data-alt-en="First sketches of the mark">
+        <figcaption class="plate"><strong><span lang="pl">Pierwsze szkice znaku</span><span lang="en">First sketches of the mark</span></strong><span class="type"><span lang="pl">Illustrator</span><span lang="en">Illustrator</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/identyfikacja/void-jasne.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-jasne-t.jpg" width="760" height="760" loading="lazy" alt="Wersja na jasne tło" data-alt-pl="Wersja na jasne tło" data-alt-en="Light background version">
+        <figcaption class="plate"><strong><span lang="pl">Wersja na jasne tło</span><span lang="en">Light background version</span></strong><span class="type"><span lang="pl">Illustrator</span><span lang="en">Illustrator</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/identyfikacja/void-plakat.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-plakat-t.jpg" width="548" height="760" loading="lazy" alt="Układ na ciemnym tle" data-alt-pl="Układ na ciemnym tle" data-alt-en="Layout on dark">
+        <figcaption class="plate"><strong><span lang="pl">Układ na ciemnym tle</span><span lang="en">Layout on dark</span></strong><span class="type"><span lang="pl">Illustrator</span><span lang="en">Illustrator</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/identyfikacja/void-owal.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-owal-t.jpg" width="447" height="760" loading="lazy" alt="Owalny monogram" data-alt-pl="Owalny monogram" data-alt-en="Oval monogram">
+        <figcaption class="plate"><strong><span lang="pl">Owalny monogram</span><span lang="en">Oval monogram</span></strong><span class="type"><span lang="pl">Illustrator</span><span lang="en">Illustrator</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/identyfikacja/void-zielone.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-zielone-t.jpg" width="760" height="741" loading="lazy" alt="Wariant kolorystyczny" data-alt-pl="Wariant kolorystyczny" data-alt-en="Colour variant">
+        <figcaption class="plate"><strong><span lang="pl">Wariant kolorystyczny</span><span lang="en">Colour variant</span></strong><span class="type"><span lang="pl">Illustrator</span><span lang="en">Illustrator</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/identyfikacja/void-v.jpg" tabindex="0">
+        <img src="works/identyfikacja/void-v-t.jpg" width="528" height="450" loading="lazy" alt="Znak „V” z orbitą" data-alt-pl="Znak „V” z orbitą" data-alt-en="“V” mark with orbit">
+        <figcaption class="plate"><strong><span lang="pl">Znak „V” z orbitą</span><span lang="en">“V” mark with orbit</span></strong><span class="type"><span lang="pl">propozycja</span><span lang="en">proposal</span></span></figcaption>
+      </figure>
+      </div>
+    </div>
+
+    <div class="pair">
+      <figure class="piece" data-full="works/identyfikacja/babazgoor.jpg" tabindex="0">
+        <img src="works/identyfikacja/babazgoor-t.jpg" width="760" height="753" loading="lazy" alt="Babazgoor — logo i próby liternictwa" data-alt-pl="Babazgoor — logo i próby liternictwa" data-alt-en="Babazgoor — logo and lettering tests">
+        <figcaption class="plate"><strong><span lang="pl">Babazgoor — logo i próby liternictwa</span><span lang="en">Babazgoor — logo and lettering tests</span></strong><span class="type"><span lang="pl">Illustrator</span><span lang="en">Illustrator</span></span></figcaption>
+      </figure>
+      <div class="card taped pair__note">
+        <h3><span lang="pl">Liternictwo na próbę</span><span lang="en">Lettering, tried out</span></h3>
+        <p lang="pl">Zanim wybiorę, sprawdzam kilkanaście opcji. Obok logo zostawiam całą drabinkę prób, żeby klient widział, z czego wybieramy.</p>
+      <p lang="en">Before I choose, I test a dozen options. Next to the logo I keep the whole ladder of tries, so the client can see what we're choosing from.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--film" role="presentation"></div>
+
+  <!-- ===== promo ===== -->
+  <section id="promocja" class="room">
+    <img class="deco hide-sm" src="img/gothic-window.jpg" alt="" style="right:-40px; top:-40px; width:170px; opacity:.8">
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala II</span><span lang="en">room II</span></span>
+      <h2><span lang="pl">Materiały promocyjne</span><span lang="en">Promotional graphics</span></h2>
+      <p lang="pl" class="sub">Okładka, grafiki do sieci i komplet paneli na kanał: jeden styl powtórzony w każdym formacie.</p>
+      <p lang="en" class="sub">A cover, web graphics and a full set of channel panels: one style repeated in every format.</p>
+    </div>
+    <div class="promo" data-group>
+      <figure class="piece promo__cover" data-full="works/identyfikacja/okladka.jpg" tabindex="0">
+        <img src="works/identyfikacja/okladka-t.jpg" width="475" height="760" loading="lazy" alt="Whispers in the Abyss" data-alt-pl="Whispers in the Abyss" data-alt-en="Whispers in the Abyss">
+        <figcaption class="plate"><strong><span lang="pl">Whispers in the Abyss</span><span lang="en">Whispers in the Abyss</span></strong><span class="type"><span lang="pl">projekt okładki książki</span><span lang="en">book cover project</span></span></figcaption>
+      </figure>
+      <div class="promo__set">
+        <p class="type set-label"><span lang="pl">komplet paneli na Twitch &mdash; jeden motyw, cztery tytuły</span><span lang="en">Twitch panel set &mdash; one motif, four titles</span></p>
+        <div class="panels">
+      <figure class="piece" data-full="works/stream/panel-o-mnie.jpg" tabindex="0">
+        <img src="works/stream/panel-o-mnie-t.jpg" width="470" height="760" loading="lazy" alt="O mnie" data-alt-pl="O mnie" data-alt-en="About me">
+        <figcaption class="plate"><strong><span lang="pl">O mnie</span><span lang="en">About me</span></strong><span class="type"><span lang="pl">panel Twitch</span><span lang="en">Twitch panel</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/stream/panel-sprzet.jpg" tabindex="0">
+        <img src="works/stream/panel-sprzet-t.jpg" width="473" height="760" loading="lazy" alt="Sprzęt" data-alt-pl="Sprzęt" data-alt-en="PC specs">
+        <figcaption class="plate"><strong><span lang="pl">Sprzęt</span><span lang="en">PC specs</span></strong><span class="type"><span lang="pl">panel Twitch</span><span lang="en">Twitch panel</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/stream/panel-zasady.jpg" tabindex="0">
+        <img src="works/stream/panel-zasady-t.jpg" width="472" height="760" loading="lazy" alt="Zasady" data-alt-pl="Zasady" data-alt-en="Rules">
+        <figcaption class="plate"><strong><span lang="pl">Zasady</span><span lang="en">Rules</span></strong><span class="type"><span lang="pl">panel Twitch</span><span lang="en">Twitch panel</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/stream/panel-donate.jpg" tabindex="0">
+        <img src="works/stream/panel-donate-t.jpg" width="469" height="760" loading="lazy" alt="Wsparcie" data-alt-pl="Wsparcie" data-alt-en="Donate">
+        <figcaption class="plate"><strong><span lang="pl">Wsparcie</span><span lang="en">Donate</span></strong><span class="type"><span lang="pl">panel Twitch</span><span lang="en">Twitch panel</span></span></figcaption>
+      </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== digital illustration ===== -->
+  <section id="ilustracja" class="room">
+    <img class="deco hide-sm" src="img/flourish.jpg" alt="" style="left:-60px; top:-50px; width:220px; opacity:.8">
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala III</span><span lang="en">room III</span></span>
+      <h2><span lang="pl">Ilustracja cyfrowa</span><span lang="en">Digital illustration</span></h2>
+      <p lang="pl" class="sub">Portrety, postacie, kartki dla przyjaciół. Najczęściej w Kricie.</p>
+      <p lang="en" class="sub">Portraits, characters, cards for friends. Mostly in Krita.</p>
+    </div>
+    <div class="salon" data-group>
+      <figure class="piece" data-full="works/cyfrowe/tomura.jpg" tabindex="0">
+        <img src="works/cyfrowe/tomura-t.jpg" width="519" height="760" loading="lazy" alt="Tomura Shigaraki" data-alt-pl="Tomura Shigaraki" data-alt-en="Tomura Shigaraki">
+        <figcaption class="plate"><strong><span lang="pl">Biały szum</span><span lang="en">White noise</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/rozany-tron.jpg" tabindex="0">
+        <img src="works/cyfrowe/rozany-tron-t.jpg" width="760" height="760" loading="lazy" alt="Różany tron" data-alt-pl="Różany tron" data-alt-en="The rose throne">
+        <figcaption class="plate"><strong><span lang="pl">Różany tron</span><span lang="en">The rose throne</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/floyd.jpg" tabindex="0">
+        <img src="works/cyfrowe/floyd-t.jpg" width="760" height="760" loading="lazy" alt="Downtown" data-alt-pl="Downtown" data-alt-en="Downtown">
+        <figcaption class="plate"><strong><span lang="pl">Downtown</span><span lang="en">Downtown</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/gwiazda.jpg" tabindex="0">
+        <img src="works/cyfrowe/gwiazda-t.jpg" width="760" height="760" loading="lazy" alt="Gwiazdka dla przyjaciółki" data-alt-pl="Gwiazdka dla przyjaciółki" data-alt-en="A little star for a friend">
+        <figcaption class="plate"><strong><span lang="pl">Gwiazdka dla przyjaciółki</span><span lang="en">A little star for a friend</span></strong><span class="type"><span lang="pl">cyfrowo, brokat</span><span lang="en">digital, glitter</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--oval" data-full="works/cyfrowe/idia.jpg" tabindex="0">
+        <img src="works/cyfrowe/idia-t.jpg" width="537" height="760" loading="lazy" alt="Idia i Grim" data-alt-pl="Idia i Grim" data-alt-en="Idia and Grim">
+        <figcaption class="plate"><strong><span lang="pl">Idia i Grim</span><span lang="en">Idia and Grim</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/robin.jpg" tabindex="0">
+        <img src="works/cyfrowe/robin-t.jpg" width="760" height="760" loading="lazy" alt="Robin chibi" data-alt-pl="Robin chibi" data-alt-en="Robin chibi">
+        <figcaption class="plate"><strong><span lang="pl">Robin chibi</span><span lang="en">Robin chibi</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/portret-zachod.jpg" tabindex="0">
+        <img src="works/cyfrowe/portret-zachod-t.jpg" width="760" height="760" loading="lazy" alt="Portret o zachodzie" data-alt-pl="Portret o zachodzie" data-alt-en="Portrait at sunset">
+        <figcaption class="plate"><strong><span lang="pl">Portret o zachodzie</span><span lang="en">Portrait at sunset</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/dynia.jpg" tabindex="0">
+        <img src="works/cyfrowe/dynia-t.jpg" width="760" height="760" loading="lazy" alt="Dynia halloweenowa" data-alt-pl="Dynia halloweenowa" data-alt-en="Halloween pumpkin">
+        <figcaption class="plate"><strong><span lang="pl">Dynia halloweenowa</span><span lang="en">Halloween pumpkin</span></strong><span class="type"><span lang="pl">kartka okolicznościowa</span><span lang="en">greeting card</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/lyzwiarz.jpg" tabindex="0">
+        <img src="works/cyfrowe/lyzwiarz-t.jpg" width="537" height="760" loading="lazy" alt="Kalim na lodzie" data-alt-pl="Kalim na lodzie" data-alt-en="Kalim on ice">
+        <figcaption class="plate"><strong><span lang="pl">Kalim na lodzie</span><span lang="en">Kalim on ice</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/riddle-chibi.jpg" tabindex="0">
+        <img src="works/cyfrowe/riddle-chibi-t.jpg" width="760" height="760" loading="lazy" alt="Kolczasty chibi" data-alt-pl="Kolczasty chibi" data-alt-en="A prickly chibi">
+        <figcaption class="plate"><strong><span lang="pl">Kolczasty chibi</span><span lang="en">A prickly chibi</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/kajus.jpg" tabindex="0">
+        <img src="works/cyfrowe/kajus-t.jpg" width="549" height="760" loading="lazy" alt="Kaeya Alberich" data-alt-pl="Kaeya Alberich" data-alt-en="Kaeya Alberich">
+        <figcaption class="plate"><strong><span lang="pl">Kaeya Alberich</span><span lang="en">Kaeya Alberich</span></strong><span class="type"><span lang="pl">cyfrowo</span><span lang="en">digital</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/golab.jpg" tabindex="0">
+        <img src="works/cyfrowe/golab-t.jpg" width="760" height="654" loading="lazy" alt="Gołąb" data-alt-pl="Gołąb" data-alt-en="Pigeon">
+        <figcaption class="plate"><strong><span lang="pl">Gołąb</span><span lang="en">Pigeon</span></strong><span class="type"><span lang="pl">cyfrowo, płaskie plamy</span><span lang="en">digital, flat shapes</span></span></figcaption>
+      </figure>
+    </div>
+    <div class="wip">
+      <div class="section-head section-head--small">
+        <span class="type"><span lang="pl">na sztalugach</span><span lang="en">on the easel</span></span>
+        <h3><span lang="pl">W toku</span><span lang="en">In progress</span></h3>
+      </div>
+      <div class="salon salon--tight" data-group>
+      <figure class="piece" data-full="works/cyfrowe/ksiezyc-wip.jpg" tabindex="0">
+        <img src="works/cyfrowe/ksiezyc-wip-t.jpg" width="537" height="760" loading="lazy" alt="Zła królowa" data-alt-pl="Zła królowa" data-alt-en="The Evil Queen">
+        <figcaption class="plate"><strong><span lang="pl">Zła królowa</span><span lang="en">The Evil Queen</span></strong><span class="type"><span lang="pl">szkic w toku</span><span lang="en">work in progress</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/anielica-wip.jpg" tabindex="0">
+        <img src="works/cyfrowe/anielica-wip-t.jpg" width="760" height="760" loading="lazy" alt="Anielica" data-alt-pl="Anielica" data-alt-en="The angel">
+        <figcaption class="plate"><strong><span lang="pl">Anielica</span><span lang="en">The angel</span></strong><span class="type"><span lang="pl">kolor w toku</span><span lang="en">colour in progress</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/cyfrowe/szkic-wip.jpg" tabindex="0">
+        <img src="works/cyfrowe/szkic-wip-t.jpg" width="537" height="760" loading="lazy" alt="Silver Vanrouge" data-alt-pl="Silver Vanrouge" data-alt-en="Silver Vanrouge">
+        <figcaption class="plate"><strong><span lang="pl">Silver Vanrouge</span><span lang="en">Silver Vanrouge</span></strong><span class="type"><span lang="pl">szkic w toku</span><span lang="en">work in progress</span></span></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--clock" role="presentation"></div>
+
+  <!-- ===== sketchbook ===== -->
+  <section id="szkicownik" class="room">
+    <img class="deco hide-sm" src="img/alice-page.jpg" alt="" style="right:-70px; top:-30px; width:200px; transform:rotate(6deg); opacity:.85">
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala IV</span><span lang="en">room IV</span></span>
+      <h2><span lang="pl">Szkicownik</span><span lang="en">Sketchbook</span></h2>
+      <p lang="pl" class="sub">Ołówek i tusz.</p>
+      <p lang="en" class="sub">Pencil and ink.</p>
+    </div>
+    <div class="salon salon--paper" data-group>
+      <figure class="piece" data-full="works/szkice/tusz-roze.jpg" tabindex="0">
+        <img src="works/szkice/tusz-roze-t.jpg" width="760" height="567" loading="lazy" alt="Decay" data-alt-pl="Decay" data-alt-en="Decay">
+        <figcaption class="plate"><strong><span lang="pl">Decay</span><span lang="en">Decay</span></strong><span class="type"><span lang="pl">tusz, marker</span><span lang="en">ink, marker</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/meduza.jpg" tabindex="0">
+        <img src="works/szkice/meduza-t.jpg" width="760" height="750" loading="lazy" alt="Meduza" data-alt-pl="Meduza" data-alt-en="Jellyfish">
+        <figcaption class="plate"><strong><span lang="pl">Meduza</span><span lang="en">Jellyfish</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/nietoperz.jpg" tabindex="0">
+        <img src="works/szkice/nietoperz-t.jpg" width="760" height="733" loading="lazy" alt="Nietoperz" data-alt-pl="Nietoperz" data-alt-en="Bat">
+        <figcaption class="plate"><strong><span lang="pl">Nietoperz</span><span lang="en">Bat</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/portrety.jpg" tabindex="0">
+        <img src="works/szkice/portrety-t.jpg" width="760" height="760" loading="lazy" alt="Kartka z portretami" data-alt-pl="Kartka z portretami" data-alt-en="A page of portraits">
+        <figcaption class="plate"><strong><span lang="pl">Kartka z portretami</span><span lang="en">A page of portraits</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/mrugniecie.jpg" tabindex="0">
+        <img src="works/szkice/mrugniecie-t.jpg" width="744" height="760" loading="lazy" alt="Haru Urara" data-alt-pl="Haru Urara" data-alt-en="Haru Urara">
+        <figcaption class="plate"><strong><span lang="pl">Haru Urara</span><span lang="en">Haru Urara</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/jez.jpg" tabindex="0">
+        <img src="works/szkice/jez-t.jpg" width="760" height="744" loading="lazy" alt="Jeżyk" data-alt-pl="Jeżyk" data-alt-en="Hedgehog">
+        <figcaption class="plate"><strong><span lang="pl">Jeżyk</span><span lang="en">Hedgehog</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/kucyki.jpg" tabindex="0">
+        <img src="works/szkice/kucyki-t.jpg" width="760" height="760" loading="lazy" alt="Decora" data-alt-pl="Decora" data-alt-en="Decora">
+        <figcaption class="plate"><strong><span lang="pl">Decora</span><span lang="en">Decora</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/papuga.jpg" tabindex="0">
+        <img src="works/szkice/papuga-t.jpg" width="760" height="760" loading="lazy" alt="Papużka" data-alt-pl="Papużka" data-alt-en="Cockatiel">
+        <figcaption class="plate"><strong><span lang="pl">Papużka</span><span lang="en">Cockatiel</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/kokarda.jpg" tabindex="0">
+        <img src="works/szkice/kokarda-t.jpg" width="760" height="736" loading="lazy" alt="Kokarda" data-alt-pl="Kokarda" data-alt-en="Bow">
+        <figcaption class="plate"><strong><span lang="pl">Kokarda</span><span lang="en">Bow</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/przebisnieg.jpg" tabindex="0">
+        <img src="works/szkice/przebisnieg-t.jpg" width="760" height="750" loading="lazy" alt="Przebiśnieg" data-alt-pl="Przebiśnieg" data-alt-en="Snowdrop">
+        <figcaption class="plate"><strong><span lang="pl">Przebiśnieg</span><span lang="en">Snowdrop</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/kroliczka.jpg" tabindex="0">
+        <img src="works/szkice/kroliczka-t.jpg" width="752" height="760" loading="lazy" alt="Mirko" data-alt-pl="Mirko" data-alt-en="Mirko">
+        <figcaption class="plate"><strong><span lang="pl">Mirko</span><span lang="en">Mirko</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/owieczka.jpg" tabindex="0">
+        <img src="works/szkice/owieczka-t.jpg" width="760" height="740" loading="lazy" alt="Owieczka" data-alt-pl="Owieczka" data-alt-en="Little sheep">
+        <figcaption class="plate"><strong><span lang="pl">Owieczka</span><span lang="en">Little sheep</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/stworki.jpg" tabindex="0">
+        <img src="works/szkice/stworki-t.jpg" width="760" height="760" loading="lazy" alt="Stworki" data-alt-pl="Stworki" data-alt-en="Little creatures">
+        <figcaption class="plate"><strong><span lang="pl">Stworki</span><span lang="en">Little creatures</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/chibi-kawa.jpg" tabindex="0">
+        <img src="works/szkice/chibi-kawa-t.jpg" width="760" height="760" loading="lazy" alt="Kawa na wynos" data-alt-pl="Kawa na wynos" data-alt-en="Coffee to go">
+        <figcaption class="plate"><strong><span lang="pl">Kawa na wynos</span><span lang="en">Coffee to go</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/gruszka.jpg" tabindex="0">
+        <img src="works/szkice/gruszka-t.jpg" width="760" height="756" loading="lazy" alt="Teto Gruszka" data-alt-pl="Teto Gruszka" data-alt-en="Teto Pear">
+        <figcaption class="plate"><strong><span lang="pl">Teto Gruszka</span><span lang="en">Teto Pear</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/krewetka.jpg" tabindex="0">
+        <img src="works/szkice/krewetka-t.jpg" width="754" height="760" loading="lazy" alt="Krewetka" data-alt-pl="Krewetka" data-alt-en="Shrimp">
+        <figcaption class="plate"><strong><span lang="pl">Krewetka</span><span lang="en">Shrimp</span></strong><span class="type"><span lang="pl">ołówek &middot; 2026</span><span lang="en">pencil &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/aniol.jpg" tabindex="0">
+        <img src="works/szkice/aniol-t.jpg" width="562" height="760" loading="lazy" alt="Anioł" data-alt-pl="Anioł" data-alt-en="Angel">
+        <figcaption class="plate"><strong><span lang="pl">Anioł</span><span lang="en">Angel</span></strong><span class="type"><span lang="pl">ołówek</span><span lang="en">pencil</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/szkice/nosy.jpg" tabindex="0">
+        <img src="works/szkice/nosy-t.jpg" width="531" height="760" loading="lazy" alt="Studium nosów" data-alt-pl="Studium nosów" data-alt-en="A study of noses">
+        <figcaption class="plate"><strong><span lang="pl">Studium nosów</span><span lang="en">A study of noses</span></strong><span class="type"><span lang="pl">ćwiczenie</span><span lang="en">practice</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="divider divider--birds" role="presentation"></div>
+
+  <!-- ===== photography ===== -->
+  <section id="fotografia" class="room">
+    <img class="deco hide-sm" src="img/film-strip.jpg" alt="" style="left:-80px; top:-40px; width:200px; transform:rotate(-8deg); opacity:.8">
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala V</span><span lang="en">room V</span></span>
+      <h2><span lang="pl">Fotografia</span><span lang="en">Photography</span></h2>
+      <p lang="pl" class="sub">Rzeźba, architektura, niebo i miasto po zmroku.</p>
+      <p lang="en" class="sub">Sculpture, architecture, the sky and the city after dark.</p>
+    </div>
+    <div class="salon salon--photo" data-group>
+      <figure class="piece" data-full="works/foto/popiersie.jpg" tabindex="0">
+        <img src="works/foto/popiersie-t.jpg" width="605" height="760" loading="lazy" alt="Popiersie" data-alt-pl="Popiersie" data-alt-en="Bust">
+        <figcaption class="plate"><strong><span lang="pl">Popiersie</span><span lang="en">Bust</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/pastelowe-niebo.jpg" tabindex="0">
+        <img src="works/foto/pastelowe-niebo-t.jpg" width="760" height="760" loading="lazy" alt="Pastelowe niebo" data-alt-pl="Pastelowe niebo" data-alt-en="Pastel sky">
+        <figcaption class="plate"><strong><span lang="pl">Pastelowe niebo</span><span lang="en">Pastel sky</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/kamienica.jpg" tabindex="0">
+        <img src="works/foto/kamienica-t.jpg" width="570" height="760" loading="lazy" alt="Kamienica" data-alt-pl="Kamienica" data-alt-en="Tenement">
+        <figcaption class="plate"><strong><span lang="pl">Kamienica</span><span lang="en">Tenement</span></strong><span class="type"><span lang="pl">Poznań</span><span lang="en">Poznań</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/matka-z-dzieckiem.jpg" tabindex="0">
+        <img src="works/foto/matka-z-dzieckiem-t.jpg" width="755" height="760" loading="lazy" alt="Matka Boża z Dzieciątkiem" data-alt-pl="Matka Boża z Dzieciątkiem" data-alt-en="Madonna and Child">
+        <figcaption class="plate"><strong><span lang="pl">Matka Boża z Dzieciątkiem</span><span lang="en">Madonna and Child</span></strong><span class="type"><span lang="pl">rzeźba</span><span lang="en">sculpture</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/poznan.jpg" tabindex="0">
+        <img src="works/foto/poznan-t.jpg" width="760" height="536" loading="lazy" alt="Betonoza" data-alt-pl="Betonoza" data-alt-en="Concretosis">
+        <figcaption class="plate"><strong><span lang="pl">Betonoza</span><span lang="en">Concretosis</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/magnolia.jpg" tabindex="0">
+        <img src="works/foto/magnolia-t.jpg" width="507" height="760" loading="lazy" alt="Magnolia" data-alt-pl="Magnolia" data-alt-en="Magnolia">
+        <figcaption class="plate"><strong><span lang="pl">Magnolia</span><span lang="en">Magnolia</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/ratusz.jpg" tabindex="0">
+        <img src="works/foto/ratusz-t.jpg" width="760" height="760" loading="lazy" alt="Ratusz" data-alt-pl="Ratusz" data-alt-en="Town hall">
+        <figcaption class="plate"><strong><span lang="pl">Ratusz</span><span lang="en">Town hall</span></strong><span class="type"><span lang="pl">Gdańsk</span><span lang="en">Gdańsk</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/posag.jpg" tabindex="0">
+        <img src="works/foto/posag-t.jpg" width="757" height="760" loading="lazy" alt="Posąg" data-alt-pl="Posąg" data-alt-en="Statue">
+        <figcaption class="plate"><strong><span lang="pl">Posąg</span><span lang="en">Statue</span></strong><span class="type"><span lang="pl">rzeźba</span><span lang="en">sculpture</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/poznan-rynek.jpg" tabindex="0">
+        <img src="works/foto/poznan-rynek-t.jpg" width="579" height="760" loading="lazy" alt="Bąbelki" data-alt-pl="Bąbelki" data-alt-en="Bubbles">
+        <figcaption class="plate"><strong><span lang="pl">Bąbelki</span><span lang="en">Bubbles</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/kwiat-wisni.jpg" tabindex="0">
+        <img src="works/foto/kwiat-wisni-t.jpg" width="760" height="507" loading="lazy" alt="Kwiat" data-alt-pl="Kwiat" data-alt-en="Blossom">
+        <figcaption class="plate"><strong><span lang="pl">Kwiat</span><span lang="en">Blossom</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/okno-pole.jpg" tabindex="0">
+        <img src="works/foto/okno-pole-t.jpg" width="427" height="760" loading="lazy" alt="Okno w polu" data-alt-pl="Okno w polu" data-alt-en="A window in a field">
+        <figcaption class="plate"><strong><span lang="pl">Okno w polu</span><span lang="en">A window in a field</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/niebo-indygo.jpg" tabindex="0">
+        <img src="works/foto/niebo-indygo-t.jpg" width="760" height="760" loading="lazy" alt="Niebo indygo" data-alt-pl="Niebo indygo" data-alt-en="Indigo sky">
+        <figcaption class="plate"><strong><span lang="pl">Niebo indygo</span><span lang="en">Indigo sky</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/labedz.jpg" tabindex="0">
+        <img src="works/foto/labedz-t.jpg" width="427" height="760" loading="lazy" alt="Łabędź" data-alt-pl="Łabędź" data-alt-en="Swan">
+        <figcaption class="plate"><strong><span lang="pl">Łabędź</span><span lang="en">Swan</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/schody.jpg" tabindex="0">
+        <img src="works/foto/schody-t.jpg" width="507" height="760" loading="lazy" alt="Stairway to heaven" data-alt-pl="Stairway to heaven" data-alt-en="Stairway to heaven">
+        <figcaption class="plate"><strong><span lang="pl">Stairway to heaven</span><span lang="en">Stairway to heaven</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/rafa.jpg" tabindex="0">
+        <img src="works/foto/rafa-t.jpg" width="760" height="760" loading="lazy" alt="Rafa" data-alt-pl="Rafa" data-alt-en="Reef">
+        <figcaption class="plate"><strong><span lang="pl">Rafa</span><span lang="en">Reef</span></strong><span class="type"><span lang="pl">akwarium</span><span lang="en">aquarium</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/hortensje.jpg" tabindex="0">
+        <img src="works/foto/hortensje-t.jpg" width="760" height="428" loading="lazy" alt="Hortensje" data-alt-pl="Hortensje" data-alt-en="Hydrangeas">
+        <figcaption class="plate"><strong><span lang="pl">Hortensje</span><span lang="en">Hydrangeas</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/trzmiel.jpg" tabindex="0">
+        <img src="works/foto/trzmiel-t.jpg" width="760" height="756" loading="lazy" alt="Trzmiel" data-alt-pl="Trzmiel" data-alt-en="Bumblebee">
+        <figcaption class="plate"><strong><span lang="pl">Trzmiel</span><span lang="en">Bumblebee</span></strong><span class="type"><span lang="pl">makro</span><span lang="en">macro</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/zuk.jpg" tabindex="0">
+        <img src="works/foto/zuk-t.jpg" width="760" height="427" loading="lazy" alt="Żuk" data-alt-pl="Żuk" data-alt-en="Beetle">
+        <figcaption class="plate"><strong><span lang="pl">Żuk</span><span lang="en">Beetle</span></strong><span class="type"><span lang="pl">makro</span><span lang="en">macro</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/cherubin.jpg" tabindex="0">
+        <img src="works/foto/cherubin-t.jpg" width="760" height="507" loading="lazy" alt="Cherubin" data-alt-pl="Cherubin" data-alt-en="Cherub">
+        <figcaption class="plate"><strong><span lang="pl">Cherubin</span><span lang="en">Cherub</span></strong><span class="type"><span lang="pl">rzeźba w ogrodzie</span><span lang="en">garden sculpture</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/lesna-droga.jpg" tabindex="0">
+        <img src="works/foto/lesna-droga-t.jpg" width="427" height="760" loading="lazy" alt="Leśna droga" data-alt-pl="Leśna droga" data-alt-en="Forest path">
+        <figcaption class="plate"><strong><span lang="pl">Leśna droga</span><span lang="en">Forest path</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/pingwiny.jpg" tabindex="0">
+        <img src="works/foto/pingwiny-t.jpg" width="760" height="760" loading="lazy" alt="Pingwiny" data-alt-pl="Pingwiny" data-alt-en="Penguins">
+        <figcaption class="plate"><strong><span lang="pl">Pingwiny</span><span lang="en">Penguins</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/odbicie.jpg" tabindex="0">
+        <img src="works/foto/odbicie-t.jpg" width="760" height="507" loading="lazy" alt="Odbicie" data-alt-pl="Odbicie" data-alt-en="Reflection">
+        <figcaption class="plate"><strong><span lang="pl">Odbicie</span><span lang="en">Reflection</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/zboze.jpg" tabindex="0">
+        <img src="works/foto/zboze-t.jpg" width="507" height="760" loading="lazy" alt="Pod słońce" data-alt-pl="Pod słońce" data-alt-en="Into the sun">
+        <figcaption class="plate"><strong><span lang="pl">Pod słońce</span><span lang="en">Into the sun</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/roza.jpg" tabindex="0">
+        <img src="works/foto/roza-t.jpg" width="760" height="507" loading="lazy" alt="Róża" data-alt-pl="Róża" data-alt-en="Rose">
+        <figcaption class="plate"><strong><span lang="pl">Róża</span><span lang="en">Rose</span></strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photograph</span></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="nui">
+      <div class="section-head section-head--small">
+        <span class="type"><span lang="pl">aneks</span><span lang="en">annex</span></span>
+        <h3>Nuikatsu</h3>
+        <p lang="pl" class="sub">Sesje pluszaków w podróży. Mała postać w wielkim świecie: ćwiczenie z kadru, światła i ustawiania przedmiotu do zdjęcia.</p>
+      <p lang="en" class="sub">Plushie photo shoots on the road. A little figure in a great big world: practice in framing, light and staging an object for the camera.</p>
+      </div>
+      <div class="film" data-group>
+      <figure class="piece" data-full="works/foto/nui-slonce.jpg" tabindex="0">
+        <img src="works/foto/nui-slonce-t.jpg" width="760" height="760" loading="lazy" alt="Na spacerze" data-alt-pl="Na spacerze" data-alt-en="Out for a walk">
+        <figcaption class="plate"><strong><span lang="pl">Na spacerze</span><span lang="en">Out for a walk</span></strong><span class="type"><span lang="pl">nuikatsu</span><span lang="en">nuikatsu</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/nui-deser.jpg" tabindex="0">
+        <img src="works/foto/nui-deser-t.jpg" width="570" height="760" loading="lazy" alt="Na deserze" data-alt-pl="Na deserze" data-alt-en="Out for dessert">
+        <figcaption class="plate"><strong><span lang="pl">Na deserze</span><span lang="en">Out for dessert</span></strong><span class="type"><span lang="pl">nuikatsu</span><span lang="en">nuikatsu</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/nui-zamek.jpg" tabindex="0">
+        <img src="works/foto/nui-zamek-t.jpg" width="571" height="760" loading="lazy" alt="Pod słynną rotundą" data-alt-pl="Pod słynną rotundą" data-alt-en="Under the famous rotunda">
+        <figcaption class="plate"><strong><span lang="pl">Pod słynną rotundą</span><span lang="en">Under the famous rotunda</span></strong><span class="type"><span lang="pl">nuikatsu</span><span lang="en">nuikatsu</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/nui-kwiat.jpg" tabindex="0">
+        <img src="works/foto/nui-kwiat-t.jpg" width="570" height="760" loading="lazy" alt="Pośród kwiatów" data-alt-pl="Pośród kwiatów" data-alt-en="Among the flowers">
+        <figcaption class="plate"><strong><span lang="pl">Pośród kwiatów</span><span lang="en">Among the flowers</span></strong><span class="type"><span lang="pl">nuikatsu</span><span lang="en">nuikatsu</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/foto/nui-drzewo.jpg" tabindex="0">
+        <img src="works/foto/nui-drzewo-t.jpg" style="object-position: 74% 50%" width="760" height="428" loading="lazy" alt="I na drzewie" data-alt-pl="I na drzewie" data-alt-en="And up a tree">
+        <figcaption class="plate"><strong><span lang="pl">I na drzewie</span><span lang="en">And up a tree</span></strong><span class="type"><span lang="pl">nuikatsu</span><span lang="en">nuikatsu</span></span></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--film" role="presentation"></div>
+
+  <!-- ===== UI & web ===== -->
+  <section id="ui" class="room">
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala VI</span><span lang="en">room VI</span></span>
+      <h2><span lang="pl">Interfejsy i strony</span><span lang="en">Interfaces &amp; websites</span></h2>
+      <p lang="pl" class="sub">Od makiety w Adobe XD po strony, które sama projektuję i koduję.</p>
+      <p lang="en" class="sub">From an Adobe XD mock-up to websites I design and code myself.</p>
+    </div>
+    <div class="ui-case">
+      <div class="card ruled ui-case__note">
+        <span class="type eyebrow"><span lang="pl">praca inżynierska</span><span lang="en">engineering thesis</span></span>
+        <h3>mealQR</h3>
+        <p lang="pl">Aplikacja do zamawiania jedzenia przez kod QR, zaprojektowana w celach pracy inżynierskiej. Jeden żółty kolor przewodni, z komplementarnym ciemnym akcentem, duże zdjęcia dań i proste, znane wielu gesty: w prawo i w lewo.</p>
+      <p lang="en">A food ordering app driven by QR codes, designed for my engineering thesis. One guiding yellow with a complementary dark accent, big dish photos and the simple left and right swipes many people already know.</p>
+      </div>
+      <div class="phones" data-group>
+      <figure class="piece piece--phone" data-full="works/ui/mealqr-start.jpg" tabindex="0">
+        <img src="works/ui/mealqr-start-t.jpg" width="360" height="760" loading="lazy" alt="Ekran dania" data-alt-pl="Ekran dania" data-alt-en="Dish screen">
+        <figcaption class="plate"><strong><span lang="pl">Ekran dania</span><span lang="en">Dish screen</span></strong><span class="type"><span lang="pl">Adobe XD</span><span lang="en">Adobe XD</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--phone" data-full="works/ui/mealqr-opinie.jpg" tabindex="0">
+        <img src="works/ui/mealqr-opinie-t.jpg" width="360" height="760" loading="lazy" alt="Opinie" data-alt-pl="Opinie" data-alt-en="Reviews">
+        <figcaption class="plate"><strong><span lang="pl">Opinie</span><span lang="en">Reviews</span></strong><span class="type"><span lang="pl">Adobe XD</span><span lang="en">Adobe XD</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--phone" data-full="works/ui/mealqr-koszyk.jpg" tabindex="0">
+        <img src="works/ui/mealqr-koszyk-t.jpg" width="360" height="760" loading="lazy" alt="Koszyk" data-alt-pl="Koszyk" data-alt-en="Cart">
+        <figcaption class="plate"><strong><span lang="pl">Koszyk</span><span lang="en">Cart</span></strong><span class="type"><span lang="pl">Adobe XD</span><span lang="en">Adobe XD</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--phone" data-full="works/ui/mealqr-dieta.jpg" tabindex="0">
+        <img src="works/ui/mealqr-dieta-t.jpg" width="360" height="760" loading="lazy" alt="Wykluczenia w diecie" data-alt-pl="Wykluczenia w diecie" data-alt-en="Diet exclusions">
+        <figcaption class="plate"><strong><span lang="pl">Wykluczenia w diecie</span><span lang="en">Diet exclusions</span></strong><span class="type"><span lang="pl">Adobe XD</span><span lang="en">Adobe XD</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--phone" data-full="works/ui/mealqr-logowanie.jpg" tabindex="0">
+        <img src="works/ui/mealqr-logowanie-t.jpg" width="360" height="760" loading="lazy" alt="Logowanie" data-alt-pl="Logowanie" data-alt-en="Log in">
+        <figcaption class="plate"><strong><span lang="pl">Logowanie</span><span lang="en">Log in</span></strong><span class="type"><span lang="pl">Adobe XD</span><span lang="en">Adobe XD</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--phone" data-full="works/ui/mealqr-rejestracja.jpg" tabindex="0">
+        <img src="works/ui/mealqr-rejestracja-t.jpg" width="360" height="760" loading="lazy" alt="Rejestracja" data-alt-pl="Rejestracja" data-alt-en="Sign up">
+        <figcaption class="plate"><strong><span lang="pl">Rejestracja</span><span lang="en">Sign up</span></strong><span class="type"><span lang="pl">Adobe XD</span><span lang="en">Adobe XD</span></span></figcaption>
+      </figure>
+      </div>
+    </div>
+
+    <div class="sites">
+      <div class="section-head section-head--small">
+        <span class="type"><span lang="pl">z portfolio IT</span><span lang="en">from the IT portfolio</span></span>
+        <h3><span lang="pl">Strony i aplikacje</span><span lang="en">Sites &amp; apps</span></h3>
+        <p lang="pl" class="sub">Wygląd i kod w jednych rękach. Więcej z opisem i nagraniami w <a href="../index.html#projects">portfolio IT &#8599;</a>.</p>
+      <p lang="en" class="sub">Design and code in one pair of hands. More, with write-ups and recordings, in the <a href="../index.html#projects">IT portfolio &#8599;</a>.</p>
+      </div>
+      <div class="salon salon--sites" data-group>
+      <figure class="piece piece--site" data-full="../assets/img/works/bellefleur.jpg" tabindex="0">
+        <img src="../assets/img/works/bellefleur.jpg" width="1200" height="750" loading="lazy" alt="Maison Bellefleur">
+        <figcaption class="plate"><strong>Maison Bellefleur</strong><span class="type"><span lang="pl">sklep z kremami z baśni</span><span lang="en">a fairy-tale hand cream shop</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--site" data-full="../assets/img/works/seraphine.jpg" tabindex="0">
+        <img src="../assets/img/works/seraphine.jpg" width="1200" height="750" loading="lazy" alt="Seraphine Atelier">
+        <figcaption class="plate"><strong>Seraphine Atelier</strong><span class="type"><span lang="pl">strona pracowni</span><span lang="en">an atelier website</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--site" data-full="../assets/img/works/umbra.jpg" tabindex="0">
+        <img src="../assets/img/works/umbra.jpg" width="1200" height="750" loading="lazy" alt="The Project">
+        <figcaption class="plate"><strong>The Project</strong><span class="type"><span lang="pl">moja powieść wizualna</span><span lang="en">my visual novel</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--site" data-full="../assets/img/works/korean-study.jpg" tabindex="0">
+        <img src="../assets/img/works/korean-study.jpg" width="1200" height="750" loading="lazy" alt="딸기 샌드">
+        <figcaption class="plate"><strong>딸기 샌드</strong><span class="type"><span lang="pl">nauka koreańskiego</span><span lang="en">Korean study app</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--site" data-full="../assets/img/works/pencils-down.jpg" tabindex="0">
+        <img src="../assets/img/works/pencils-down.jpg" width="1200" height="750" loading="lazy" alt="Pencils Down">
+        <figcaption class="plate"><strong>Pencils Down</strong><span class="type"><span lang="pl">codzienne wyzwanie rysunkowe</span><span lang="en">a daily drawing prompt</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--site" data-full="../assets/img/works/dawn-armor-shell.jpg" tabindex="0">
+        <img src="../assets/img/works/dawn-armor-shell.jpg" width="1200" height="750" loading="lazy" alt="Dawn Armor">
+        <figcaption class="plate"><strong>Dawn Armor</strong><span class="type"><span lang="pl">motyw pulpitu</span><span lang="en">a desktop theme</span></span></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--cards" role="presentation"></div>
+
+  <!-- ===== costume & 3D ===== -->
+  <section id="kostium" class="room">
+    <img class="deco hide-sm" src="img/sleeping-beauty-page.jpg" alt="" style="left:-90px; top:-20px; width:180px; transform:rotate(-5deg); opacity:.8">
+        <div class="section-head">
+      <span class="type"><span lang="pl">sala VII</span><span lang="en">room VII</span></span>
+      <h2><span lang="pl">Kostium i 3D</span><span lang="en">Costume &amp; 3D</span></h2>
+      <p lang="pl" class="sub">Suknie projektowane w grze Dressmaker i postacie zbudowane w VRoid Studio.</p>
+      <p lang="en" class="sub">Gowns designed in the game Dressmaker and characters built in VRoid Studio.</p>
+    </div>
+    <div class="salon salon--gowns" data-group>
+      <figure class="piece" data-full="works/3d/suknia-morska.jpg" tabindex="0">
+        <img src="works/3d/suknia-morska-t.jpg" width="760" height="760" loading="lazy" alt="Suknia z muszlami" data-alt-pl="Suknia z muszlami" data-alt-en="The seashell gown">
+        <figcaption class="plate"><strong><span lang="pl">Suknia z muszlami</span><span lang="en">The seashell gown</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-morska-detal.jpg" tabindex="0">
+        <img src="works/3d/suknia-morska-detal-t.jpg" width="760" height="760" loading="lazy" alt="Gorset z muszlami" data-alt-pl="Gorset z muszlami" data-alt-en="Seashell bodice">
+        <figcaption class="plate"><strong><span lang="pl">Gorset z muszlami</span><span lang="en">Seashell bodice</span></strong><span class="type"><span lang="pl"><span lang="pl">detal</span><span lang="en">detail</span></span><span lang="en"><span lang="pl">detal</span><span lang="en">detail</span></span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-pastel-detal.jpg" tabindex="0">
+        <img src="works/3d/suknia-pastel-detal-t.jpg" width="760" height="760" loading="lazy" alt="Serce z perełek" data-alt-pl="Serce z perełek" data-alt-en="A heart of pearls">
+        <figcaption class="plate"><strong><span lang="pl">Serce z perełek</span><span lang="en">A heart of pearls</span></strong><span class="type"><span lang="pl"><span lang="pl">detal</span><span lang="en">detail</span></span><span lang="en"><span lang="pl">detal</span><span lang="en">detail</span></span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-pastel.jpg" tabindex="0">
+        <img src="works/3d/suknia-pastel-t.jpg" width="760" height="760" loading="lazy" alt="Pastelowa suknia balowa" data-alt-pl="Pastelowa suknia balowa" data-alt-en="Pastel ball gown">
+        <figcaption class="plate"><strong><span lang="pl">Pastelowa suknia balowa</span><span lang="en">Pastel ball gown</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-wino.jpg" tabindex="0">
+        <img src="works/3d/suknia-wino-t.jpg" width="760" height="760" loading="lazy" alt="Kolor wina" data-alt-pl="Kolor wina" data-alt-en="Wine red">
+        <figcaption class="plate"><strong><span lang="pl">Kolor wina</span><span lang="en">Wine red</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-noc.jpg" tabindex="0">
+        <img src="works/3d/suknia-noc-t.jpg" width="760" height="760" loading="lazy" alt="Północ" data-alt-pl="Północ" data-alt-en="Midnight">
+        <figcaption class="plate"><strong><span lang="pl">Północ</span><span lang="en">Midnight</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-las.jpg" tabindex="0">
+        <img src="works/3d/suknia-las-t.jpg" width="760" height="760" loading="lazy" alt="Leśna wiedźma" data-alt-pl="Leśna wiedźma" data-alt-en="Forest witch">
+        <figcaption class="plate"><strong><span lang="pl">Leśna wiedźma</span><span lang="en">Forest witch</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-turkus.jpg" tabindex="0">
+        <img src="works/3d/suknia-turkus-t.jpg" width="760" height="760" loading="lazy" alt="Turkus i złoto" data-alt-pl="Turkus i złoto" data-alt-en="Teal and gold">
+        <figcaption class="plate"><strong><span lang="pl">Turkus i złoto</span><span lang="en">Teal and gold</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/suknia-biel.jpg" tabindex="0">
+        <img src="works/3d/suknia-biel-t.jpg" width="760" height="760" loading="lazy" alt="Asymetria" data-alt-pl="Asymetria" data-alt-en="Asymmetry">
+        <figcaption class="plate"><strong><span lang="pl">Asymetria</span><span lang="en">Asymmetry</span></strong><span class="type"><span lang="pl">Dressmaker &middot; 2026</span><span lang="en">Dressmaker &middot; 2026</span></span></figcaption>
+      </figure>
+    </div>
+    <div class="section-head section-head--small">
+      <span class="type">VRoid Studio</span>
+      <h3><span lang="pl">Postacie 3D</span><span lang="en">3D characters</span></h3>
+    </div>
+    <div class="salon salon--tight" data-group>
+      <figure class="piece" data-full="works/3d/vroid-rekawiczki.jpg" tabindex="0">
+        <img src="works/3d/vroid-rekawiczki-t.jpg" width="760" height="603" loading="lazy" alt="Rękawiczki" data-alt-pl="Rękawiczki" data-alt-en="Gloves">
+        <figcaption class="plate"><strong><span lang="pl">Rękawiczki</span><span lang="en">Gloves</span></strong><span class="type"><span lang="pl">VRoid Studio &middot; 2026</span><span lang="en">VRoid Studio &middot; 2026</span></span></figcaption>
+      </figure>
+      <figure class="piece piece--oval" data-full="works/3d/vroid-portret.jpg" tabindex="0">
+        <img src="works/3d/vroid-portret-t.jpg" width="760" height="554" loading="lazy" alt="Portret postaci" data-alt-pl="Portret postaci" data-alt-en="Character portrait">
+        <figcaption class="plate"><strong><span lang="pl">Portret postaci</span><span lang="en">Character portrait</span></strong><span class="type"><span lang="pl">VRoid Studio &middot; 2025</span><span lang="en">VRoid Studio &middot; 2025</span></span></figcaption>
+      </figure>
+      <figure class="piece" data-full="works/3d/vroid-beret.jpg" tabindex="0">
+        <img src="works/3d/vroid-beret-t.jpg" width="760" height="554" loading="lazy" alt="Beret" data-alt-pl="Beret" data-alt-en="The beret">
+        <figcaption class="plate"><strong><span lang="pl">Beret</span><span lang="en">The beret</span></strong><span class="type"><span lang="pl">VRoid Studio &middot; 2025</span><span lang="en">VRoid Studio &middot; 2025</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="note-wrap">
+    <img class="deco hide-sm" src="img/pointing-hand.jpg" alt="" style="left:-200px; top:30px; width:190px">
+    <div class="card taped note">
+      <h3><span lang="pl">Korespondencja</span><span lang="en">Correspondence</span></h3>
+      <p lang="pl">Jeśli chcesz nawiązać współpracę, napisz: <a href="mailto:juliamariaziemba@gmail.com">juliamariaziemba@gmail.com</a>. Więcej o mnie i o tym, co potrafię, znajdziesz w <a href="index.html">pracowni</a>.</p>
+      <p lang="en">If you'd like to work together, write to me: <a href="mailto:juliamariaziemba@gmail.com">juliamariaziemba@gmail.com</a>. More about me and what I can do is in the <a href="index.html">studio</a>.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img class="banner" src="img/as-above.jpg" alt="As above, so below">
+    <p class="footer__links type">
+      <a href="mailto:juliamariaziemba@gmail.com">juliamariaziemba@gmail.com</a> &middot;
+      <a href="../index.html"><span lang="pl">portfolio IT</span><span lang="en">IT portfolio</span> &#8599;</a> &middot;
+      <a href="https://www.linkedin.com/in/xrvth" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <img class="grin" src="img/fangs.jpg" alt="">
+    <p>&copy; 2026 Julia Ziemba</p>
+  </footer>
+
+</div>
+</main>
+</body>
+</html>

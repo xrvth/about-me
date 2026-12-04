@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="131" viewBox="0 0 460 131">
+  <title>compact strawpage boxes</title>
+  <!-- .box, 220 x 128: 1px border drawn inside the edge, hard 3px shadow -->
+  <g id="box">
+    <rect id="box-shadow" x="3" y="3" width="220" height="128" fill="#121111"/>
+    <rect id="box-body" x="0.5" y="0.5" width="219" height="127" fill="#fbfaf6" stroke="#121111" stroke-width="1"/>
+  </g>
+  <!-- .box.ink, 220 x 128: inverted, with a grey shadow -->
+  <g id="box-ink" transform="translate(237 0)">
+    <rect id="box-ink-shadow" x="3" y="3" width="220" height="128" fill="#7a7671"/>
+    <rect id="box-ink-body" x="0.5" y="0.5" width="219" height="127" fill="#121111" stroke="#121111" stroke-width="1"/>
+  </g>
+</svg>

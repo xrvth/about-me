@@ -1,0 +1,150 @@
+/* ============================================================
+   STRAWPAGE, CONDENSED — one narrow framed column of small boxes.
+   builds on ../style.css (paper, ink, fonts, tape, .mirror, .boil)
+   ============================================================ */
+
+body { font-size: 0.92rem; line-height: 1.45; }
+
+/* the framed sheet everything sits on */
+.straw {
+  position: relative;
+  max-width: 700px;
+  margin: 2.5rem auto 3rem;
+  padding: 18px;
+  background: #fbfaf6;
+  border: 3px double var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+  box-shadow: 10px 10px 0 6px var(--ink);
+}
+
+/* ---------- header ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.head .mirror { width: 190px; }
+
+.logo { position: relative; text-align: center; padding: 8px 0 4px; }
+.logo .wings { width: 210px; left: 50%; top: -4px; transform: translateX(-50%); opacity: 0.85; z-index: 0; }
+.logo h1 {
+  position: relative;
+  z-index: 2;
+  font-size: 5.2rem;
+  line-height: 0.9;
+  margin: 0;
+  text-shadow: 0 0 14px #fbfaf6, 0 0 5px #fbfaf6, 0 0 2px #fbfaf6;
+}
+.logo .motto { position: relative; z-index: 2; margin: 0.5rem 0 0; font-style: italic; font-size: 0.85rem; }
+.head-text .box { margin-top: 20px; }
+
+/* ---------- the boxes ---------- */
+
+/* minmax(0, …) + min-width:0 keep the columns inside the frame even when
+   tumblr's own css makes images refuse to shrink */
+.cols { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.box {
+  position: relative;
+  padding: 10px 12px 9px;
+  border: 1px solid var(--ink);
+  background: #fbfaf6;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.box h2 {
+  display: inline;
+  font-size: 1.15rem;
+  margin: 0 0.35rem 0 0;
+  line-height: 1;
+}
+.box h2::after { content: " ."; font-family: var(--serif); }
+
+/* tape scaled down for small boxes */
+.box.taped::before { width: 70px; height: 20px; top: -10px; }
+
+/* inverted box */
+.box.ink { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 #7a7671; }
+
+/* lists that run inline: a · b · c */
+/* !important because tumblr's own css can stop lists from wrapping */
+.box { min-width: 0; overflow-wrap: anywhere; }
+.dots { display: inline !important; list-style: none; padding: 0 !important; margin: 0 !important; white-space: normal !important; }
+.dots li {
+  display: inline !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: normal !important;
+}
+/* the dot hangs off the end of each item, so a line never starts with one
+   (the space between <li>s in the html is where lines may break) */
+.dots li:not(:last-child)::after { content: "\a0\b7"; font-weight: 700; }
+.ships span { font-family: var(--blackletter); }
+
+/* ---------- DNI coffin, small ---------- */
+
+.coffin {
+  position: relative;
+  width: 200px;
+  aspect-ratio: 598 / 751;
+  margin: 0 auto;
+  padding: 58px 36px 0;
+  background: url("../img/coffin.jpg") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  color: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+.coffin h2 { font-size: 1.3rem; line-height: 1; margin-bottom: 0.4rem; }
+.coffin ul { display: block !important; list-style: none; padding: 0 !important; margin: 0 !important; }
+.coffin li { display: block !important; float: none !important; margin: 0 !important; white-space: normal !important; }
+
+/* ---------- character faces ---------- */
+
+.faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin-top: 8px;
+}
+.faces figure { margin: 0; min-width: 0; text-align: center; }
+.faces img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--ink);
+  filter: grayscale(1) contrast(1.15);
+  transition: transform 0.2s;
+}
+.faces figure:nth-child(odd) img  { transform: rotate(-2deg); }
+.faces figure:nth-child(even) img { transform: rotate(1.5deg); }
+.faces figure:hover img { transform: rotate(0) scale(1.08); animation: boil 0.42s steps(1) infinite; }
+.faces figcaption { font-family: var(--type); font-size: 0.68rem; margin-top: 3px; }
+
+/* ---------- footer ---------- */
+
+.foot { text-align: center; margin-top: 16px; font-family: var(--type); font-size: 0.75rem; }
+.foot img { width: 300px; margin: 0 auto 6px; mix-blend-mode: multiply; filter: grayscale(1); }
+.foot p { margin: 0; }
+
+/* ---------- phones ---------- */
+
+@media (max-width: 640px) {
+  .straw { margin: 1rem 12px 2rem; box-shadow: 6px 6px 0 4px var(--ink); }
+  .head, .cols { grid-template-columns: minmax(0, 1fr); }
+  .head .mirror { width: 160px; margin: 0 auto; }
+  .faces { grid-template-columns: repeat(4, 1fr); }
+}

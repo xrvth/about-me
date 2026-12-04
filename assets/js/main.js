@@ -90,7 +90,7 @@
     });
     spy();
   }
-  const sections = $$('.branched__item', nav).map(a => ({ a, el: $(a.getAttribute('href')) })).filter(s => s.el);
+  const sections = $$('.branched__item[href^="#"]', nav).map(a => ({ a, el: $(a.getAttribute('href')) })).filter(s => s.el);
   let activeId = null;
   function spy() {
     let cur = null;

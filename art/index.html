@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pl" data-lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julia Ziemba — projektowanie graficzne, ilustracja, fotografia</title>
+  <meta name="description" content="Julia Ziemba: projektowanie graficzne, identyfikacja wizualna, ilustracja, fotografia i UI. Portfolio artystyczne, Bielsko-Biała.">
+  <meta name="author" content="Julia Ziemba">
+  <script>try{if(localStorage.getItem("ink-lang")==="en"){document.documentElement.lang="en";document.documentElement.dataset.lang="en"}}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Grenze+Gotisch:wght@400;500&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cabinet.css?v=1204s">
+</head>
+<body id="top">
+
+<a class="skip" href="#main"><span lang="pl">Przejdź do treści</span><span lang="en">Skip to content</span></a>
+
+<!-- language switch (i18n.js) — polish first -->
+<div class="lang-switch" data-persist role="group" aria-label="Język / Language">
+  <button type="button" data-lang-set="pl" aria-pressed="true">PL</button>
+  <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+</div>
+
+<!-- music box: hidden player + the little record in the corner (music.js) -->
+<audio id="song" data-persist src="song/Agnes Obel - Under Giant Trees (Official Audio).mp3" loop preload="auto"></audio>
+<button id="song-toggle" data-persist class="music-box" type="button" aria-pressed="false" title="Agnes Obel — Under Giant Trees">
+  <span class="record" aria-hidden="true"></span>
+  <span class="type"><span class="label">graj</span> &#9834;</span>
+</button>
+<!-- back to the top (gallery.js shows it once you've scrolled a bit) -->
+<a class="to-top" data-persist href="#top" aria-label="Do góry / Back to top"><span aria-hidden="true">&uarr;</span> <span class="type"><span lang="pl">do góry</span><span lang="en">back up</span></span></a>
+<script src="i18n.js" data-persist></script>
+<script src="music.js?v=1204w" defer data-persist></script>
+<script src="transition.js" defer data-persist></script>
+<script src="gallery.js" defer data-persist></script>
+
+<!-- boiling-ink filters, used by .boil -->
+<svg class="filters" aria-hidden="true" data-persist>
+  <filter id="boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="boil-3"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+</svg>
+
+<div class="page">
+
+  <header class="masthead">
+    <img class="deco wings" src="img/batwings.jpg" alt="">
+    <img class="deco hide-sm" src="img/ivy.jpg" alt="" style="left:-10px; top:0; width:150px; --r:-2deg">
+    <img class="deco hide-sm sway" src="img/key-ornate.jpg" alt="" style="right:0; top:70px; width:170px; --r:6deg">
+    <p class="kicker"><span lang="pl">gabinet osobliwości &middot; portfolio artystyczne</span><span lang="en">a cabinet of curiosities &middot; art portfolio</span></p>
+    <h1 class="boil">Julia Ziemba</h1>
+    <p class="motto"><span lang="pl">projektuję, ilustruję i fotografuję &mdash; od logo po markę, od szkicu po grafikę</span><span lang="en">I design, illustrate and photograph &mdash; from logo to brand, from sketch to finished graphic</span></p>
+    <nav aria-label="Menu">
+      <ul class="nav">
+        <li><a href="index.html" aria-current="page"><span lang="pl">pracownia</span><span lang="en">studio</span></a></li>
+        <li><a href="art.html"><span lang="pl">galeria</span><span lang="en">gallery</span></a></li>
+        <li><a class="nav__out" href="../index.html"><span lang="pl">portfolio IT</span><span lang="en">IT portfolio</span> <span aria-hidden="true">&#8599;</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+  <!-- ===== intro ===== -->
+  <section class="hero">
+    <div class="card taped intro">
+      <span class="type eyebrow"><span lang="pl">eksponat nr 001 &mdash; projektantka we własnej osobie</span><span lang="en">exhibit no. 001 &mdash; the designer in person</span></span>
+      <h2><span lang="pl">Witam serdecznie!</span><span lang="en">A warm welcome!</span></h2>
+      <p lang="pl" class="lede">Jestem projektantką graficzną i ilustratorką z Bielska-Białej. Robię logo i identyfikacje wizualne, grafiki do sieci i do druku, ilustracje cyfrowe i rysowane ręcznie, projekty interfejsów i zdjęcia.</p>
+      <p lang="en" class="lede">I'm a graphic designer and illustrator from Bielsko-Biała. I make logos and visual identities, graphics for web and print, digital and hand-drawn illustration, interface designs and photographs.</p>
+      <p lang="pl">Na co dzień piszę też kod, więc projekt potrafię doprowadzić od szkicu aż do gotowego pliku albo działającej strony. Najlepiej czuję się tam, gdzie każdy dzień przynosi coś innego.</p>
+      <p lang="en">I also write code for a living, so I can take a design from a sketch all the way to a finished file or a working website. I'm happiest where every day brings something different.</p>
+      <p class="cta">
+        <a class="btn btn--red" href="art.html"><span lang="pl">Zobacz galerię</span><span lang="en">See the gallery</span></a>
+        <a class="btn" href="#kontakt"><span lang="pl">Napisz do mnie</span><span lang="en">Write to me</span></a>
+      </p>
+    </div>
+
+    <div class="trio" aria-hidden="true">
+      <figure class="trio__a"><img src="works/identyfikacja/void-nowe-t.jpg" alt=""></figure>
+      <figure class="trio__b"><img src="works/cyfrowe/tomura-t.jpg" alt=""></figure>
+      <figure class="trio__c"><img src="works/foto/niebo-ogien-t.jpg" alt=""></figure>
+      <img class="deco trio__hand" src="img/pointing-hand.jpg" alt="">
+    </div>
+  </section>
+
+  <div class="divider divider--cards" role="presentation"></div>
+
+  <!-- ===== I. what I can do ===== -->
+  <section id="umiejetnosci" class="chapter">
+    <img class="deco hide-sm" src="img/signposts.jpg" alt="" style="right:-40px; top:-70px; width:230px; transform:rotate(4deg)">
+    <div class="section-head">
+      <span class="type"><span lang="pl">rozdział I</span><span lang="en">chapter I</span></span>
+      <h2><span lang="pl">Co potrafię</span><span lang="en">What I can do</span></h2>
+      <p lang="pl" class="sub">Sześć kart z talii, wszystkie w jednej ręce.</p>
+      <p lang="en" class="sub">Six cards from the deck, all in one hand.</p>
+    </div>
+    <div class="deck">
+      <article class="pcard ">
+        <span class="pcard__corner pcard__corner--tl" aria-hidden="true">I<i>&spades;</i></span>
+        <span class="pcard__corner pcard__corner--br" aria-hidden="true">I<i>&spades;</i></span>
+        <h3><span lang="pl">Identyfikacja wizualna</span><span lang="en">Visual identity</span></h3>
+        <p lang="pl">Logo, warianty na jasne i ciemne tło, wersje do social mediów i teledysków. Logo kolektywu muzycznego <b>VOID</b> projektuję i odświeżam od kilku lat, w rytmie z kolejnymi pomysłami zespołu.</p>
+      <p lang="en">Logos, light and dark variants, versions for social media and music videos. I've been designing and refreshing the logo of the <b>VOID</b> music collective for a few years, keeping in step with the team's new ideas.</p>
+        <p class="pcard__tools type">Adobe Illustrator · Inkscape</p>
+        <a class="pcard__link type" href="art.html#identyfikacja"><span lang="pl">zobacz prace</span><span lang="en">see the work</span> &rarr;</a>
+      </article>
+      <article class="pcard red">
+        <span class="pcard__corner pcard__corner--tl" aria-hidden="true">II<i>&hearts;</i></span>
+        <span class="pcard__corner pcard__corner--br" aria-hidden="true">II<i>&hearts;</i></span>
+        <h3><span lang="pl">Materiały promocyjne</span><span lang="en">Promotional graphics</span></h3>
+        <p lang="pl">Okładki do książek, plakaty, grafiki do mediów społecznościowych i komplety paneli na stream.</p>
+      <p lang="en">Book covers, posters, social media graphics and full stream panel sets.</p>
+        <p class="pcard__tools type">Adobe Illustrator · GIMP</p>
+        <a class="pcard__link type" href="art.html#promocja"><span lang="pl">zobacz prace</span><span lang="en">see the work</span> &rarr;</a>
+      </article>
+      <article class="pcard red">
+        <span class="pcard__corner pcard__corner--tl" aria-hidden="true">III<i>&diams;</i></span>
+        <span class="pcard__corner pcard__corner--br" aria-hidden="true">III<i>&diams;</i></span>
+        <h3><span lang="pl">Ilustracja</span><span lang="en">Illustration</span></h3>
+        <p lang="pl">Ilustracja cyfrowa i tradycyjna: ołówek, tusz oraz Krita. Postacie, portrety, zwierzaki i motywy dekoracyjne.</p>
+      <p lang="en">Digital and traditional illustration: pencil, ink and Krita. Characters, portraits, animals and decorative motifs.</p>
+        <p class="pcard__tools type">Krita · ołówek · tusz</p>
+        <a class="pcard__link type" href="art.html#ilustracja"><span lang="pl">zobacz prace</span><span lang="en">see the work</span> &rarr;</a>
+      </article>
+      <article class="pcard ">
+        <span class="pcard__corner pcard__corner--tl" aria-hidden="true">IV<i>&clubs;</i></span>
+        <span class="pcard__corner pcard__corner--br" aria-hidden="true">IV<i>&clubs;</i></span>
+        <h3><span lang="pl">Interfejsy i strony</span><span lang="en">Interfaces & websites</span></h3>
+        <p lang="pl">Projekty aplikacji w Figmie i Adobe XD oraz strony, które sama koduję. Wiem, jak projekt zamienia się w coś, co działa na ekranie, i co trzeba przygotować, żeby do tego doszło.</p>
+      <p lang="en">App designs in Figma and Adobe XD, and websites I code myself. I know how a design turns into something that works on screen, and what has to be ready to get there.</p>
+        <p class="pcard__tools type">Figma · Adobe XD · HTML/CSS</p>
+        <a class="pcard__link type" href="art.html#ui"><span lang="pl">zobacz prace</span><span lang="en">see the work</span> &rarr;</a>
+      </article>
+      <article class="pcard red">
+        <span class="pcard__corner pcard__corner--tl" aria-hidden="true">V<i>&hearts;</i></span>
+        <span class="pcard__corner pcard__corner--br" aria-hidden="true">V<i>&hearts;</i></span>
+        <h3><span lang="pl">Fotografia</span><span lang="en">Photography</span></h3>
+        <p lang="pl">Architektura, rzeźba, przyroda, miasto nocą i ustawianie przedmiotów do zdjęć (jedno z moich hobby to nuikatsu, czyli sesje pluszaków w terenie). Zdjęcia do materiałów i mediów społecznościowych.</p>
+      <p lang="en">Architecture, sculpture, nature, the city at night and staging objects for the camera (one of my hobbies is nuikatsu: plushie photo shoots out and about). Photos for promo materials and social media.</p>
+        <p class="pcard__tools type">aparat · GIMP</p>
+        <a class="pcard__link type" href="art.html#fotografia"><span lang="pl">zobacz prace</span><span lang="en">see the work</span> &rarr;</a>
+      </article>
+      <article class="pcard ">
+        <span class="pcard__corner pcard__corner--tl" aria-hidden="true">VI<i>&spades;</i></span>
+        <span class="pcard__corner pcard__corner--br" aria-hidden="true">VI<i>&spades;</i></span>
+        <h3><span lang="pl">Multimedia i 3D</span><span lang="en">Multimedia & 3D</span></h3>
+        <p lang="pl">Montaż wideo w DaVinci Resolve (wcześniej również w Sony Vegas Pro), postacie 3D w VRoid Studio i projekty sukni w grze Dressmaker.</p>
+      <p lang="en">Video editing in DaVinci Resolve (and earlier in Sony Vegas Pro too), 3D characters in VRoid Studio and gown designs in the game Dressmaker.</p>
+        <p class="pcard__tools type">DaVinci Resolve · VRoid</p>
+        <a class="pcard__link type" href="art.html#kostium"><span lang="pl">zobacz prace</span><span lang="en">see the work</span> &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== II. tools ===== -->
+  <section id="narzedzia" class="chapter">
+    <img class="deco hide-sm" src="img/daisies.jpg" alt="" style="left:-60px; top:-50px; width:200px; opacity:.85">
+    <div class="section-head">
+      <span class="type"><span lang="pl">rozdział II</span><span lang="en">chapter II</span></span>
+      <h2><span lang="pl">Narzędzia</span><span lang="en">Tools</span></h2>
+    </div>
+    <div class="apothecary">
+      <ul class="drawers">
+        <li><strong>Adobe Illustrator</strong><span class="type"><span lang="pl">logo, wektory, liternictwo</span><span lang="en">logos, vectors, lettering</span></span></li>
+        <li><strong>Inkscape</strong><span class="type"><span lang="pl">wektory, ikony</span><span lang="en">vectors, icons</span></span></li>
+        <li><strong>Krita</strong><span class="type"><span lang="pl">ilustracja cyfrowa</span><span lang="en">digital illustration</span></span></li>
+        <li><strong>GIMP</strong><span class="type"><span lang="pl">retusz i obróbka zdjęć</span><span lang="en">photo retouching</span></span></li>
+        <li><strong>Figma</strong><span class="type"><span lang="pl">UI, makiety, prototypy</span><span lang="en">UI, wireframes, prototypes</span></span></li>
+        <li><strong>Adobe XD</strong><span class="type"><span lang="pl">UI, prototypy</span><span lang="en">UI, prototypes</span></span></li>
+        <li><strong>DaVinci Resolve</strong><span class="type"><span lang="pl">montaż wideo</span><span lang="en">video editing</span></span></li>
+        <li><strong>Sony Vegas Pro</strong><span class="type"><span lang="pl">montaż (dawniej)</span><span lang="en">editing (earlier)</span></span></li>
+        <li><strong>VRoid Studio</strong><span class="type"><span lang="pl">postacie 3D</span><span lang="en">3D characters</span></span></li>
+        <li><strong>HTML · CSS · JS</strong><span class="type"><span lang="pl">strony i animacje</span><span lang="en">websites & animation</span></span></li>
+        <li><strong>ołówek · tusz</strong><span class="type"><span lang="pl">szkic, prace plastyczne</span><span lang="en">sketching, hand-made work</span></span></li>
+        <li><strong>aparat · telefon</strong><span class="type"><span lang="pl">fotografia</span><span lang="en">photography</span></span></li>
+      </ul>
+      <div class="card taped note-adapt">
+        <h3><span lang="pl">Nowy program? Żaden kłopot</span><span lang="en">A new program? No trouble</span></h3>
+        <p lang="pl">Nie przywiązuję się w 100% do jednego narzędzia. Programy graficzne działają podobnie: kto dobrze zna dwa, w trzecim odnajduje się szybko. Dlatego chętnie wchodzę w to, czego używa zespół.</p>
+      <p lang="en">I'm not 100% tied to a single tool. Graphics programs work alike: if you know two of them well, you find your way around a third one quickly. So I'm happy to switch to whatever the team uses.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== III. how I work (black band) ===== -->
+<section class="band" id="jak-pracuje">
+  <img class="deco hide-sm" src="img/branch-1.jpg" alt="" style="left:1%; top:10%; width:170px; opacity:.75">
+  <img class="deco hide-sm" src="img/branch-2.jpg" alt="" style="right:1%; bottom:8%; width:170px; transform:scaleX(-1); opacity:.75">
+  <div class="page">
+    <div class="section-head">
+      <span class="type"><span lang="pl">rozdział III &mdash; morały</span><span lang="en">chapter III &mdash; morals of the story</span></span>
+      <h2><span lang="pl">Jak pracuję</span><span lang="en">How I work</span></h2>
+    </div>
+    <ol class="morals">
+        <li><h3><span lang="pl">Samodzielnie</span><span lang="en">On my own</span></h3><p lang="pl">Od briefu do gotowych plików: pilnuję terminów, wersji i eksportów bez potrzeby przypominania.</p>
+      <p lang="en">From brief to final files: I keep track of deadlines, versions and exports without needing reminders.</p></li>
+        <li><h3><span lang="pl">Elastycznie</span><span lang="en">Flexibly</span></h3><p lang="pl">Rano logo, na wieczór montaż wideo, poprawki do plakatu między jednym a drugim. Różne zadania nawet jednego dnia to dla mnie żaden problem.</p>
+      <p lang="en">A logo in the morning, video editing by evening, poster fixes in between. Different tasks, even on the same day, are no problem for me.</p></li>
+        <li><h3><span lang="pl">Praktycznie</span><span lang="en">Practically</span></h3><p lang="pl">Projekt musi działać i na ekranie, ale też w druku, na miniaturce i na różnych rozmiarach nośników. O formatach myślę już od szkicu.</p>
+      <p lang="en">A design has to work on screen, but also in print, as a thumbnail and on media of every size. I think about formats from the sketch onwards.</p></li>
+        <li><h3><span lang="pl">Razem z zespołem</span><span lang="en">With the team</span></h3><p lang="pl">Słucham i proponuję. Przy VOID zamiast nagłej zmiany logo zaproponowałam stopniowe przejście, żeby odbiorcy nie stracili znaku, który znali poprzednio z promocji.</p>
+      <p lang="en">I listen and I suggest. For VOID, instead of swapping the logo overnight I proposed a gradual change, so the audience kept a mark they already knew from earlier promotion.</p></li>
+        <li><h3><span lang="pl">Porządnie</span><span lang="en">Tidily</span></h3><p lang="pl">Nazwy plików, warstwy, wersje i kolory trzymam w porządku. Nawyk z pracy programisty: ktoś inny też musi się w tym odnaleźć, dokumentacje są niezwykle istotne.</p>
+      <p lang="en">File names, layers, versions and colours stay organised. A habit from programming work: someone else has to find their way around it too, and documentation matters a lot.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="page">
+
+  <!-- ===== IV. mediums ===== -->
+  <section id="prace" class="chapter">
+    <img class="deco hide-sm" src="img/card-spiral.jpg" alt="" style="left:-80px; top:-30px; width:200px; opacity:.7">
+    <div class="section-head">
+      <span class="type"><span lang="pl">rozdział IV</span><span lang="en">chapter IV</span></span>
+      <h2><span lang="pl">Wybrane prace</span><span lang="en">Selected works</span></h2>
+      <p lang="pl" class="sub">Każda technika ma w mojej galerii osobną salę.</p>
+      <p lang="en" class="sub">Every medium has its own room in my gallery.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile " href="art.html#identyfikacja">
+        <span class="tile__img"><img src="works/identyfikacja/void-nowe-t.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">Identyfikacja</span><span lang="en">Identity</span></span>
+      </a>
+      <a class="tile " href="art.html#promocja">
+        <span class="tile__img"><img src="works/identyfikacja/okladka-t.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">Promocja</span><span lang="en">Promo</span></span>
+      </a>
+      <a class="tile " href="art.html#ilustracja">
+        <span class="tile__img"><img src="works/cyfrowe/tomura-t.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">Ilustracja cyfrowa</span><span lang="en">Digital illustration</span></span>
+      </a>
+      <a class="tile " href="art.html#szkicownik">
+        <span class="tile__img"><img src="works/szkice/tusz-roze-t.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">Szkicownik</span><span lang="en">Sketchbook</span></span>
+      </a>
+      <a class="tile " href="art.html#fotografia">
+        <span class="tile__img"><img src="works/foto/posag-t.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">Fotografia</span><span lang="en">Photography</span></span>
+      </a>
+      <a class="tile " href="art.html#ui">
+        <span class="tile__img"><img src="../assets/img/works/bellefleur.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">UI i strony</span><span lang="en">UI & web</span></span>
+      </a>
+      <a class="tile " href="art.html#kostium">
+        <span class="tile__img"><img src="works/3d/suknia-pastel-t.jpg" alt="" loading="lazy"></span>
+        <span class="tile__label"><span lang="pl">Kostium i 3D</span><span lang="en">Costume & 3D</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="divider divider--rabbits" role="presentation"></div>
+
+  <!-- ===== V. about ===== -->
+  <section id="o-mnie" class="about-hero chapter">
+    <div class="mirror">
+      <img class="deco frame" src="img/oval-frame.jpg" alt="">
+      <div class="portrait"><img src="img/portrait.jpg" alt="Julia" ></div>
+    </div>
+
+    <div class="card taped intro">
+      <span class="type eyebrow"><span lang="pl">rozdział V &mdash; strażniczka gabinetu</span><span lang="en">chapter V &mdash; the keeper of the cabinet</span></span>
+      <h2><span lang="pl">Poza ekranem</span><span lang="en">Off the screen</span></h2>
+      <p lang="pl">Rysuję, odkąd pamiętam: nauczyciele żartowali czasem, że kupią mi szkicownik, gdy rysowałam na kartach pracy. Zatrzymuję się specjalnie, żeby uchwycić ciekawy kadr. Projektuję suknie w grach, buduję postacie 3D, a czasem wszystko to składam w stronę internetową.</p>
+      <p lang="en">I've drawn for as long as I can remember: teachers used to joke that they'd buy me a sketchbook when they caught me drawing on worksheets. I stop on purpose to catch an interesting frame. I design gowns in games, build 3D characters, and sometimes put it all together into a website.</p>
+      <p lang="pl">Zawodowo jestem też inżynierką frontendu i automatyzacji. To stamtąd czerpię potrzebę porządku w plikach, ale także łatwość w uczeniu się nowych programów.</p>
+      <p lang="en">Professionally I'm also a frontend and automation engineer. That's where my need for tidy files comes from, and my ease with learning new software too.</p>
+      <dl class="specimen">
+        <dt><span lang="pl">Pracownia</span><span lang="en">Studio</span></dt>     <dd><span lang="pl">Bielsko-Biała, biurko wśród książek i figurek</span><span lang="en">Bielsko-Biała, a desk among books and figurines</span></dd>
+        <dt><span lang="pl">Inspiracje</span><span lang="en">Inspirations</span></dt>  <dd><span lang="pl">baśnie i stare ilustracje książkowe, gotyk, The Cure, Good Omens, Disney Twisted-Wonderland</span><span lang="en">fairy tales and old book illustration, gothic everything, The Cure, Good Omens, Disney Twisted-Wonderland</span></dd>
+        <dt><span lang="pl">Po godzinach</span><span lang="en">After hours</span></dt> <dd><span lang="pl">szkicownik, aparat, cosplay, moda, kolekcjonowanie, nuikatsu</span><span lang="en">a sketchbook, a camera, cosplay, fashion, collecting, nuikatsu</span></dd>
+        <dt><span lang="pl">Mocna strona</span><span lang="en">Strong suit</span></dt> <dd><span lang="pl">porządek w plikach oraz szybka nauka nowych programów</span><span lang="en">tidy files and learning new software quickly</span></dd>
+        <dt><span lang="pl">Usposobienie</span><span lang="en">Temperament</span></dt> <dd><span lang="pl">spokojne, także przy pilnym terminie</span><span lang="en">calm, even with an urgent deadline</span></dd>
+        <dt><span lang="pl">Języki</span><span lang="en">Languages</span></dt>     <dd><span lang="pl">polski, angielski, hiszpański, obecnie kontynuuję naukę koreańskiego</span><span lang="en">Polish, English, Spanish, and I'm still learning Korean</span></dd>
+      </dl>
+    </div>
+    <img class="deco hide-sm" src="img/buttons.jpg" alt="" style="left:230px; bottom:-150px; width:260px">
+  </section>
+</div>
+
+<section class="band band--thin">
+  <div class="page">
+    <div class="section-head">
+      <span class="type"><span lang="pl">księga</span><span lang="en">a ledger of</span></span>
+      <h2><span lang="pl">Zachwyty i zgrozy</span><span lang="en">Delights &amp; Dreads</span></h2>
+    </div>
+    <div class="ledger">
+      <div>
+        <h3><span lang="pl">Zachwyty</span><span lang="en">Delights</span></h3>
+        <ul>
+          <li><span lang="pl">deszczowe wieczory</span><span lang="en">rainy evenings</span></li>
+          <li><span lang="pl">ukochane postacie, jak Lilia Vanrouge</span><span lang="en">beloved characters, like Lilia Vanrouge</span></li>
+          <li><span lang="pl">gotyk i epoka wiktoriańska</span><span lang="en">the gothic and the Victorian era</span></li>
+          <li><span lang="pl">naprawdę dobry złoczyńca</span><span lang="en">a very good villain</span></li>
+          <li><span lang="pl">&hellip;odrobina tajemnicy</span><span lang="en">&hellip;a little mystery</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="pl">Zgrozy</span><span lang="en">Dreads</span></h3>
+        <ul>
+          <li><span lang="pl">ostre górne światło</span><span lang="en">bright overhead lights</span></li>
+          <li><span lang="pl">rozładowane słuchawki</span><span lang="en">dead headphones</span></li>
+          <li><span lang="pl">niezapisane pliki</span><span lang="en">unsaved files</span></li>
+          <li><span lang="pl">kolor beżowy</span><span lang="en">the colour beige</span></li>
+          <li><span lang="pl">&hellip;brak herbaty</span><span lang="en">&hellip;no tea</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+
+  <!-- ===== contact ===== -->
+  <section id="kontakt" class="contact">
+    <img class="deco hide-sm" src="img/lanterns.jpg" alt="" style="right:-60px; top:-70px; width:120px">
+    <div class="card taped letter">
+      <span class="seal" aria-hidden="true">JZ</span>
+      <span class="type eyebrow"><span lang="pl">korespondencja</span><span lang="en">correspondence</span></span>
+      <h2><span lang="pl">Napisz do mnie</span><span lang="en">Write to me</span></h2>
+      <p lang="pl">Szukasz kogoś do zespołu, potrzebujesz logo, plakatu albo grafiki na już? Napisz kilka słów o projekcie, odpiszę.</p>
+      <p lang="en">Looking for someone to join your team, or need a logo, a poster or a graphic in a hurry? Send a few words about the project and I'll reply.</p>
+      <p class="letter__mail"><a href="mailto:juliamariaziemba@gmail.com">juliamariaziemba@gmail.com</a></p>
+      <p class="type letter__meta">Bielsko-Biała &middot; <a href="../index.html"><span lang="pl">portfolio IT</span><span lang="en">IT portfolio</span> &#8599;</a> &middot; <a href="https://www.linkedin.com/in/xrvth" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/xrvth" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <img class="deco hide-sm" src="img/dream-quote.jpg" alt="" style="right:-20px; bottom:-60px; width:250px; transform:rotate(-3deg)">
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <img class="banner" src="img/as-above.jpg" alt="As above, so below">
+    <p class="footer__links type">
+      <a href="mailto:juliamariaziemba@gmail.com">juliamariaziemba@gmail.com</a> &middot;
+      <a href="../index.html"><span lang="pl">portfolio IT</span><span lang="en">IT portfolio</span> &#8599;</a> &middot;
+      <a href="https://www.linkedin.com/in/xrvth" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <img class="grin" src="img/fangs.jpg" alt="">
+    <p>&copy; 2026 Julia Ziemba</p>
+  </footer>
+
+</div>
+</body>
+</html>
