@@ -1025,6 +1025,9 @@ html:not([data-lang="en"]) [lang="en"] { display: none !important; }
 /* promo: a cover + a row of stream panels */
 .promo { display: grid; grid-template-columns: minmax(220px, 330px) 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
 .promo .piece { margin: 0; }
+.promo--poster { grid-template-columns: minmax(260px, 400px) minmax(240px, 420px); justify-content: center; }
+.promo__note { line-height: 1.75rem; transform: rotate(1deg); }
+.promo__note h3 { font-size: 2rem; color: var(--red); }
 .set-label { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; text-align: center; color: var(--red); margin-bottom: 1.4rem; }
 .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .panels .piece > img { border-width: 6px; border-color: #1d1517; }
