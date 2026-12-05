@@ -13,7 +13,19 @@
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
   };
 
-  audio.volume = 0.6;
+  // quiet on purpose: nobody should be startled by a full-volume song.
+  // it also fades in over a few seconds instead of starting at once.
+  const VOLUME = 0.22;
+  audio.volume = VOLUME;
+  let fader = null;
+  function fadeIn() {
+    clearInterval(fader);
+    audio.volume = 0;
+    fader = setInterval(function () {
+      audio.volume = Math.min(VOLUME, audio.volume + VOLUME / 40);
+      if (audio.volume >= VOLUME) clearInterval(fader);
+    }, 75);   // 40 steps x 75 ms = 3 s
+  }
   const savedTime = parseFloat(store.get("song-time"));
   // can only seek once the browser knows how long the song is
   if (savedTime) {
@@ -30,7 +42,7 @@
     btn.querySelector(".label").textContent = playing ? (en ? "mute" : "wycisz") : (en ? "play" : "graj");
   }
 
-  function play() { return audio.play().then(render, render); }
+  function play() { fadeIn(); return audio.play().then(render, render); }
 
   // first touch anywhere wakes the music box (unless they hushed it)
   function wake(e) {
@@ -62,6 +74,7 @@
   });
 
   if (!hushed) {
+    fadeIn();
     audio.play().then(render).catch(function () {
       render();
       document.addEventListener("pointerdown", wake);

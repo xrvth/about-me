@@ -6,12 +6,13 @@
    if fetching fails (e.g. opened from file://) it falls back to a normal page load. */
 
 (function () {
-  if (!window.fetch || !window.DOMParser || !Element.prototype.animate) return;
+  const root = document.documentElement;
+  if (!window.fetch || !window.DOMParser || !Element.prototype.animate) { root.classList.remove("ink-unveil"); return; }
 
   // what the silent-film title card says for each page
   const TITLES = {
-    "index.html": { pl: "Pracownia", en: "The Studio" },
-    "art.html": { pl: "Galeria", en: "The Gallery" },
+    "index.html": { pl: "Pracowni", en: "The Studio" },
+    "art.html": { pl: "Galerii", en: "The Gallery" },
   };
   function lang() { return document.documentElement.dataset.lang === "en" ? "en" : "pl"; }
   // only pages inside the cabinet's own folder get the page turn;
@@ -93,6 +94,73 @@
     });
   }
 
+  // ---------- opening unveil ----------
+  // on a fresh page load the site starts under a pile of paper; the pieces
+  // scatter to every side (up, down, left, right, the corners) to reveal it.
+
+  function jaggedRect() {
+    // torn on all four sides, so the quarters can overlap without straight seams
+    const pts = [], n = 24, j = function () { return (Math.random() * 1.8).toFixed(2); };
+    for (let i = 0; i <= n; i++) pts.push(`${(i / n * 100).toFixed(2)}% ${j()}%`);
+    for (let i = 0; i <= n; i++) pts.push(`${(100 - j()).toFixed(2)}% ${(i / n * 100).toFixed(2)}%`);
+    for (let i = n; i >= 0; i--) pts.push(`${(i / n * 100).toFixed(2)}% ${(100 - j()).toFixed(2)}%`);
+    for (let i = n; i >= 0; i--) pts.push(`${j()}% ${(i / n * 100).toFixed(2)}%`);
+    return `polygon(${pts.join(",")})`;
+  }
+
+  function unveil() {
+    if (!root.classList.contains("ink-unveil")) return;
+    const t = TITLES[pageName(location)];
+    const u = document.createElement("div");
+    u.className = "unveil";
+    u.setAttribute("aria-hidden", "true");
+    u.innerHTML = `
+      <div class="unveil-bit unveil-q1"><div class="turn-sheet"></div></div>
+      <div class="unveil-bit unveil-q2"><div class="turn-sheet"></div></div>
+      <div class="unveil-bit unveil-q3"><div class="turn-sheet"></div></div>
+      <div class="unveil-bit unveil-q4"><div class="turn-sheet"></div></div>
+      <div class="unveil-scrap"><img class="turn-news" src="img/scrap-news.png" alt=""></div>
+      <div class="unveil-scrap"><img class="turn-torn" src="img/scrap-torn.png" alt=""></div>
+      <div class="unveil-scrap unveil-scrap--left"><img class="turn-torn" src="img/scrap-torn.png" alt=""></div>
+      <div class="unveil-scrap">
+        <div class="turn-card">
+          <span class="type"><span lang="pl">~ wchodzisz do ~</span><span lang="en">~ now entering ~</span></span>
+          <strong>${t ? t[lang()] : ""}</strong>
+          <span class="type turn-flourish">&#10013;</span>
+        </div>
+      </div>`;
+    u.querySelectorAll(".turn-sheet").forEach(function (el) { el.style.clipPath = jaggedRect(); });
+    document.body.appendChild(u);
+    root.classList.remove("ink-unveil");   // the pile is on top now
+
+    const F = "140vmax";
+    // [piece, where it flies, its spin, when it leaves (ms)]
+    const moves = [
+      [7, `translate(0, -${F})`, -8, 0],          // title card: up
+      [4, `translate(0, ${F})`, 12, 140],         // newspaper: down
+      [5, `translate(${F}, 0)`, 10, 230],         // torn scrap: right
+      [6, `translate(-${F}, 0)`, -10, 230],       // torn scrap: left
+      [0, `translate(-${F}, -${F})`, -6, 380],    // the four quarters: to the corners
+      [1, `translate(${F}, -${F})`, 6, 430],
+      [2, `translate(-${F}, ${F})`, 6, 480],
+      [3, `translate(${F}, ${F})`, -6, 530],
+    ];
+    const pieces = u.children;
+    const ready = Promise.race([
+      Promise.all([document.fonts ? document.fonts.ready : null, imagesReady(900)]),
+      new Promise(function (r) { setTimeout(r, 1200); }),
+    ]);
+    ready.then(function () {
+      rustle();
+      return Promise.all(moves.map(function (m) {
+        return pieces[m[0]].animate(
+          [{ transform: "translate(0, 0) rotate(0deg)" }, { transform: `${m[1]} rotate(${m[2]}deg)` }],
+          { duration: DURATION, delay: 250 + m[3], easing: STEPS, fill: "both" }
+        ).finished;
+      }));
+    }).then(function () { u.remove(); }, function () { u.remove(); });
+  }
+
   // ---------- swapping pages ----------
 
   function pageName(url) {
@@ -164,6 +232,7 @@
   });
 
   shown = pageName(location);
+  unveil();
   window.addEventListener("popstate", function () {
     const url = new URL(location.href);
     if (pageName(url) === shown) return;   // just a #hash change on this page

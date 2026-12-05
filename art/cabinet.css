@@ -216,6 +216,10 @@ section { position: relative; margin: 5rem 0; }
 .divider--film    { background-image: url("img/film-torn.jpg"); height: 130px; background-size: 260px auto; opacity: .85; }
 .divider--clock   { background-image: url("img/clock-ornate.jpg"); height: 160px; opacity: .7; }
 .divider--birds   { background-image: url("img/birds.jpg"); height: 170px; }
+.divider--masks         { background-image: url("img/masks.jpg"); height: 160px; background-size: min(360px, 80%) auto; opacity: .85; }
+.divider--butterfly     { background-image: url("img/butterfly.jpg"); height: 120px; opacity: .85; }
+.divider--melting-clock { background-image: url("img/melting-clock.jpg"); height: 170px; opacity: .8; }
+.divider--teapot        { background-image: url("img/teapot-pour.jpg"); height: 190px; opacity: .85; }
 
 .flourish {
   text-align: center;
@@ -661,6 +665,27 @@ section { position: relative; margin: 5rem 0; }
 .turn-card::before { top: -12px; left: -28px; transform: rotate(-35deg); }
 .turn-card::after { bottom: -12px; right: -28px; transform: rotate(-35deg); }
 
+/* ---------- opening unveil (transition.js) ---------- */
+
+/* plain paper over everything from the very first frame, until the scraps take over */
+html.ink-unveil::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 149;
+  background: var(--paper-2) url("img/grunge.jpg") center / 70vmax;
+  background-blend-mode: multiply;
+}
+.unveil { position: fixed; inset: 0; z-index: 151; pointer-events: none; overflow: hidden; }
+.unveil-bit { position: absolute; filter: drop-shadow(5px 7px 0 rgba(18, 17, 17, 0.3)); }
+.unveil-bit > .turn-sheet { position: absolute; inset: 0; width: auto; height: auto; transform: none; }
+.unveil-q1 { left: -6vw; top: -6vh; width: 68vw; height: 68vh; }
+.unveil-q2 { right: -6vw; top: -6vh; width: 68vw; height: 68vh; }
+.unveil-q3 { left: -6vw; bottom: -6vh; width: 68vw; height: 68vh; }
+.unveil-q4 { right: -6vw; bottom: -6vh; width: 68vw; height: 68vh; }
+.unveil-scrap { position: absolute; inset: 0; }
+.unveil-scrap--left .turn-torn { right: auto; left: -20vmax; top: auto; bottom: -4vmax; transform: rotate(169deg) scaleX(-1); }
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 760px) {
@@ -1031,10 +1056,10 @@ html:not([data-lang="en"]) [lang="en"] { display: none !important; }
 .ui-case { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
 .ui-case__note { padding-left: 3.2rem; line-height: 1.75rem; transform: rotate(-1deg); }
 .ui-case__note h3 { font-size: 2.2rem; color: var(--red); }
-.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.4rem; }
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.1rem; }
 .piece--phone { margin: 0; }
 .piece--phone > img { border-radius: 22px; border-width: 7px; border-color: var(--ink); outline: 0; box-shadow: 5px 6px 0 rgba(23,18,19,.35); }
-.piece--phone .plate { font-size: .9rem; }
+.piece--phone .plate { font-size: .9rem; padding-left: .4rem; padding-right: .4rem; }
 
 /* ---------- lightbox ---------- */
 .lightbox {
