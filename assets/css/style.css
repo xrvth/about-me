@@ -312,7 +312,10 @@ button { font: inherit; color: inherit; }
 .reel__band--a { color: transparent; -webkit-text-stroke: 1.5px rgba(var(--accent-rgb), .85); }
 .reel__band--b { color: rgba(var(--accent-2-rgb), .9); mix-blend-mode: screen; }
 :root[data-theme="lagoon"] .reel__band--b { mix-blend-mode: multiply; }
-.reel__caption { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; margin: 0; color: var(--ice); padding: 6px 12px; border-radius: 999px; background: rgba(var(--veil), .55); backdrop-filter: blur(6px); white-space: nowrap; }
+.reel__caption { position: absolute; left: 50%; bottom: 66px; translate: -50% 0; margin: 0; color: var(--ice); padding: 6px 12px; border-radius: 999px; background: rgba(var(--veil), .55); backdrop-filter: blur(6px); white-space: nowrap; }
+.reel__hint { position: absolute; z-index: 6; left: 50%; bottom: 26px; translate: -50% 0; margin: 0; padding: 8px 18px; border-radius: 999px; background: rgba(var(--veil), .7); backdrop-filter: blur(6px); color: var(--ice); border: 1px solid rgba(var(--accent-rgb), .7); font-size: clamp(1rem, 1.5vw, 1.2rem); letter-spacing: .1em; white-space: nowrap; transition: opacity .3s; }
+.reel__hint b { display: inline-block; animation: hintBob 1.2s ease-in-out infinite; }
+@keyframes hintBob { 50% { transform: translateY(4px); } }
 .reel__hello { position: absolute; z-index: 5; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 0 .3em; padding: 0 16px; font: 800 clamp(2.8rem, 10vw, 8.5rem)/1.05 var(--f-head); color: #fff; pointer-events: none; text-shadow: 0 6px 40px rgba(0,0,0,.45); }
 .reel__hello span { display: inline-block; opacity: 0; will-change: transform, opacity; }
 .reel__hello .script { font-weight: 400; font-size: 1.15em; color: var(--title); text-shadow: 0 0 .2em var(--glow-1), 0 0 .6em var(--glow-2); filter: url(#bleedSoft); }
@@ -863,6 +866,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reel__hint { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal, .section__title .w, .section__head .section__note { opacity: 1; transform: none; filter: none; }
   .section__head .section__lv { clip-path: none; }

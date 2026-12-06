@@ -132,7 +132,7 @@
     { img: 'seraphine.jpg', t: 'Seraphine' }, { img: 'petals.jpg', t: 'Petals' },
   ];
   const COLS = 5, ROWS = 3, CENTER = 7;
-  const plane = $('#reelPlane'), reel = $('#reel'), caption = $('#reelCaption'), hello = $('#reelHello');
+  const plane = $('#reelPlane'), reel = $('#reel'), caption = $('#reelCaption'), hint = $('#reelHint'), hello = $('#reelHello');
   const bandA = $('.reel__band--a'), bandB = $('.reel__band--b');
   let frames = [], geo = {};
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -203,7 +203,7 @@
     plane.style.setProperty('--fw', fw + 'px'); plane.style.setProperty('--fh', fh + 'px');
     geo = { fw, fh, gx: fw * 1.1, gy: fh * 1.16, zoom: Math.max(innerWidth / fw, innerHeight / fh) * 1.04 };
   }
-  const captions = ['LOADING SAVED WORK…', 'SAVE FILES FOUND: 15', 'BUILD ✦ TEST ✦ DRAW', 'PLAYER 1 SELECTED'];
+  const captions = ['SCROLL TO LOAD SAVED WORK', 'SAVE FILES FOUND: 15', 'BUILD ✦ TEST ✦ DRAW', 'PLAYER 1 SELECTED'];
   let lastCap = -1;
   function reelUpdate() {
     const span = reel.offsetHeight - innerHeight;
@@ -236,6 +236,8 @@
     const ci = p < .18 ? 0 : p < .38 ? 1 : p < .66 ? 2 : 3;
     if (ci !== lastCap) { caption.textContent = captions[ci]; lastCap = ci; }
     caption.style.opacity = p > .74 ? 0 : 1;
+    // "keep scrolling" hint, so nobody waits for the reel to load by itself
+    if (hint) hint.style.opacity = p > .9 ? 0 : 1;
   }
 
   /* ─────────── veil, nav reveal, reveal-on-scroll ─────────── */

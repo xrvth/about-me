@@ -30,7 +30,7 @@
   // the crumple you hear as the scraps slap on
   const crumble = new Audio("sound/paper-crumble.wav");
   crumble.preload = "auto";
-  crumble.volume = 0.8;
+  crumble.volume = 0.25;
 
   function rustle() {
     crumble.currentTime = 0;
