@@ -1033,6 +1033,14 @@ html:not([data-lang="en"]) [lang="en"] { display: none !important; }
 .panels .piece > img { border-width: 6px; border-color: #1d1517; }
 .panels .plate { font-size: .9rem; }
 
+/* posters: a note on top, four in a row */
+.posters__note { max-width: 680px; margin: 5rem auto 0; }
+.posters__credit { font-size: .85em; font-style: italic; opacity: .8; }
+.posters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 1.6rem; align-items: start; margin: 3rem 0 5rem; }
+.posters .piece { margin: 0; }
+@media (max-width: 960px) { .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .posters { gap: 1.8rem 1rem; } .posters .plate { font-size: .85rem; } }
+
 /* sketchbook + wip */
 .wip { margin-top: 1rem; }
 
